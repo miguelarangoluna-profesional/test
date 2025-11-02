@@ -1,0 +1,64 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:fragment="head_plantilla">
+        <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilogarantia" ></th:block>
+        <title>Lista de inventarios</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <div class="row">
+                <nav th:include="layout/plantillageneral:: barralateralleft" class="col-3" ></nav>
+                <div class="col-9">
+                    <nav>
+                        <a th:href="@{/}" th:text="${'Ventana principal'}">ir al principal</a>
+                        <a th:href="@{/agregarinventario}" th:text="${'Agregar Inventario'}">Agregar proveedor</a>
+                    </nav>
+                    <div>
+                        <div><h1>Lista de inventario1</h1></div>
+                        <div th:if="${inventario != null and !inventario.empty}">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col">
+                                        <table border="1" class="table">
+                                            <thead class="table-dark">
+                                                <th>Codigo</th>
+                                                <th>Equipo</th>
+                                                <th>Fecha registro</th>
+                                                <th>Acciones</th>
+                                            </thead>
+                                            <tr th:each="inv : ${inventario}">
+                                                <td th:text="${inv.codigo}">Mostrar codigo</td>
+                                                <td th:text="${inv.equipoinventario.descripcion}">Mostrar codigo</td>
+                                                <td th:text="${inv.fecharegistro}">Mostrar modelo</td>
+                                                <td><a th:href="@{/editarinventario/} + ${inv.codigo}" th:text="Editar"/>
+                                                    <a th:href="@{/eliminarinventario(codigo=${inv.codigo})}" th:text="Eliminar"/></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                        <div th:if="${inventario == null or inventario.empty}">
+                            La lista de inventario está vacía
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </body>
+</html>

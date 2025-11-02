@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana prueba</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>Ventana prueba</div>
+        <p th:text="${mensaje}" >Aqui el texto de prueba</p>
+        <p th:text="${mensaje1}" >Aqui el texto de prueba 2</p>
+        <p th:text="${mensaje2}" >Aqui el texto de prueba 3</p>
+        <p th:text="${mensajedeltexto}" >Aqui el texto de prueba 3</p>
+        <p> Esta es una prueba</p>
+    <th:block th:if="${listaprueba == null or listaprueba.isEmpty()}">
+        <p th:text="'La entidad prueba es null o está vacía'"></p>
+    </th:block>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="producto : ${listaprueba}">
+                <td th:text="${producto?.nombre}"></td>
+                <td>
+                    <p th:if="${producto?.apellido == null}" th:text="'vacio'"></p>
+                    <p th:if="${producto?.apellido != null}" th:text="${producto?.apellido}"></p>
+                </td>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(listaprueba)}">
+        No hay productos disponibles.
+    </p>
+    
+    
+    <p th:if="${#lists.isEmpty(listaprueba1)}">
+        la lista prueba1 se encuentra vacia
+    </p>
+    
+    <p th:if="${listaprueba1 == null}">elemento cierto</p>
+    
+       
+    <p th:text="${listaprueba1.isEmpty() or listaprueba1==null? 'elemento vacio':'elemento no vacio'}">
+        
+    </p>
+</body>
+</html>

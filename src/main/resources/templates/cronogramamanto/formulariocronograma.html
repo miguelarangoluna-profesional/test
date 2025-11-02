@@ -1,0 +1,80 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>formulario cronograma</title>
+        <link rel="icon" th:href="@{../imagenes/cronogramaequipo.jpg}">
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloplantillageneral_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilocronogramamanto_css}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Ventana registro cronograma</h1> 
+                <nav><a th:href="@{/}">Ir al principal</a></nav>
+            </header>
+            <th:block th:unless="${cronograma.equip == null}">
+                <p th:text="${cronograma.equip.descripcion}"></p>
+            </th:block>
+            <!-- Solo mostrar si cronograma no es null y cronograma.equip no es null -->
+            <th:block th:if="${cronograma != null and cronograma.equip != null}">
+                <p>Ha seleccionado el equipo</p>
+                <p th:text="${cronograma.equip.descripcion}"></p>
+            </th:block>
+            <section class="formulariocronograma form-control">
+                <!-- guardarcronograma -->
+                <form th:action="@{/guardarcronograma}" th:object="${cronograma}" method="post" >
+                    <div>
+                        <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                        <div class="campos d-flex justify-content-between">
+                            <div class="d-grid justify-content-around">
+                                <label for="recordarme" class="form-label">Días a recordar</label>
+                                <input type="text" name="recordarme" th:field="*{recordarme}" class="form-control"/>
+                                <span th:if="${#fields.hasErrors('recordarme')}" th:errors="*{recordarme}">Error descripcion</span>
+                            </div>
+                            <div class="d-grid justify-content-around">
+                                <label for="fecha" class="form-label">Fecha de registro</label>
+                                <input type="date" name="fecharegistro" th:field="*{fecharegistro}" class="form-control"/>
+                                <span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">Error descripcion</span>
+                            </div>
+                        </div>
+                        <div>
+                            <select name="selectequipo" class="form-select">
+                                <option>Seleccion de equipo</option>
+                                <option th:each="select : ${equipo1}"
+                                        th:text="${select?.descripcion}"
+                                        th:value="${select?.codigo}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="boton d-flex justify-content-center">
+                            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                        </div> 
+                    </div>
+                </form>
+            </section>
+        </div>
+        <table>
+            <thead>
+                <th>Tipo servicio</th>
+                <th>Descripcion</th>
+                <th>Frecuencia</th>
+                <th>Ubicacion</th>
+            </thead>
+            <tr th:each="m : ${matriz}">
+                <td th:text="${m.Tiposervicio}"></td>
+                <td th:text="${m.Descripcion}"></td>
+                <td th:text="${m.Frecuencia}"></td>
+                <td th:text="${m.Ubicacion}"></td>
+            </tr>
+        </table>
+    </body>
+</html>

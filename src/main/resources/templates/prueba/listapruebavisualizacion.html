@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista equipo periodicidad</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Lista de relacion equipo-periodicidad</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarelacionequipoperiodo}" th:text="${'Agregar relacion periodo'}">Agregar</a>
+
+        <p th:if="${equipo.inventario=='INVENTARIO4'}" th:text="${'equipo localizado'}">Prueba de validación</p><br/>
+        <p th:text="${equipo.descripcion +' y '+ equipo.inventario}">Equipo</p>
+        <div th:if="${listaep != null and !listaep.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Periodo</th>
+                            <th>Fecha</th>
+                            <th>Descripcion equipo</th>
+                            <th>Agregar datos tecnicos</th>
+                            <th>Lista prueba</th>
+                            <th>Parametros 1</th>
+                            <th>Parametros 2</th>
+                            <th>Parametros 3</th>
+                            </thead>
+                            <tr th:each="lista : ${listaep}">
+                                <td th:text="${lista.codigo}">Mostrar codigo</td>
+                                <td th:text="${lista.periodoequipo.descripcionperiodicidad}">Mostrar descripcion</td>
+                                <td th:text="${lista.equip.fecha}">Mostrar modelo</td>
+                                <td th:text="${lista.equip.descripcion}">Mostrar marca</td>
+                                <td><a th:href="@{/editarprueba/} + ${lista.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/usuario/} + ${lista.codigo}" th:text="Prueba"></a></td>
+                                <td><a th:href="@{/pruebauno(mensaje=${'mensaje desde el href'})}" th:text="${'Enviando parametros'}"></a></td>
+                                <td><a th:href="@{/pruebados(mensajeuno=${'mensaje mensaje uno uno'})}" th:text="${'Enviando parametros 1'}"></a></td>
+                                <td><a th:href="@{/pruebatres(mensajedos=${'mensaje mensaje dos dos'},nombre=${lista.codigo},apellido=${lista.codigo})}" th:text="${'Enviando parametros 2'}"></a></td>
+                                <td><a th:href="@{/pruebacuatro/}+${lista.codigo}+${lista.codigo}" th:text="${'Enviando parametros 2'}"></a></td>
+                                <!-- <td><a th:href="@{/pruebacuatro(mensajetres=${'mensaje mensaje tres tres'},nombre=${lista.nombre},apellido=${lista.apellido})}" th:text="${'Enviando parametros 2'}"></a></td> -->
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${listaep == null or listaep.empty}">
+            La lista de la relacion equipos periodiciad está vacía
+        </div>
+    </body>
+</html>

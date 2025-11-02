@@ -1,0 +1,58 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>plantillagenearal1</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <head th:fragment="estiloplantillageneral1_css">
+        
+    
+    </head>
+    <body>
+        <div class="container">
+            <section class="sectionplantillageneral1 row">
+                <nav class="navegacionlistarol col col-12">
+                    <a th:href="@{/}" th:text="${'Ir al principal'}">Principal</a>
+                    <a th:href="@{/agregargarantia}" th:text="${'Agregar garantia'}">Agregar</a>
+                </nav>
+
+                <div class="tabla col-8">
+                    <div th:if="${garantia != null and !garantia.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <caption class="text-center font-weight-bold">Lista de garantias</caption>
+                                        <thead class="table-dark">
+                                        <th>[[#{garantia.codigo}]]</th>
+                                        <th>[[#{garantia.anogarantia}]]</th>
+                                        <th>[[#{garantia.proveedorequipogarantia}]]</th>
+                                        <th>[[#{garantia.descripcionequipo}]]</th>
+                                        <th>[[#{garantia.acciones}]]</th>
+                                        </thead>
+                                        <tr th:each="ga : ${garantia}">
+                                            <td th:text="${ga.codigo}">Mostrar codigo</td>
+                                            <td th:text="${ga.anogarantia}">Mostrar anogarantia</td>
+                                            <td th:text="${ga.proveedorequipogarantia}">Proveedor Garantia</td>
+                                            <td th:text="${ga.garantiaequipo.marca}">Descripcion del equipo</td>
+                                            <td><a th:href="@{/editargarantia/} + ${ga.codigo}" th:text="Editar" />
+                                                <a th:href="@{/eliminargarantia(codigo=${ga.codigo})}" th:text="Eliminar" />
+                                            </td>
+                                            <td><a th:href="@{/registrargarantia/} + ${ga.codigo}"
+                                                   th:text="${'Registrar datos tecnicos'}"></a></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div th:if="${garantia == null or garantia.empty}">
+                        La lista de garantia está vacía
+                    </div>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>

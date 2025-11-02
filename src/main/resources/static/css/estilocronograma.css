@@ -1,0 +1,33 @@
+header > nav{
+    justify-content: left;
+}
+
+.container{
+    padding: 7px auto;
+    margin: 12px auto;
+}
+
+section > form{
+    width: 50%;
+    height: 50%;
+    margin: 0 auto;
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.campos{
+    margin-bottom: 13px;
+}
+
+.boton{
+    margin:12px 0 12px 0;
+}
+
+.formulariocronograma{
+    padding: 5px;
+    margin: 5px;
+}

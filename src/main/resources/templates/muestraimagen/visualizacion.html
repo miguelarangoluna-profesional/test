@@ -1,0 +1,21 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Presentan imagen</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>Presentacion imagen</div>
+        <h1>Imagen</h1>
+        <p th:text="${equipo.codigo} +' -- ' +${equipo.descripcion}"></p>
+        <div>
+            <!--
+            <img th:src="@{/imagenes/}" alt="campo para la imagen" style="width: 300px; height: 200px;"/> 
+            <img th:src="@{/imagenes/1.JPG}" alt="campo para la imagen" style="width: 300px; height: 200px;"/>
+            -->
+            <img th:src="@{'/imagenesexterna/'+${equip}}" alt="campo para la imagen" style="width: 300px; height: 200px;"/>
+        </div>
+        <img>
+    </body>
+</html>

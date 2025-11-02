@@ -1,0 +1,29 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ver archivos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link th:href="@{/css/formulario.css}">
+    </head>
+    <body>
+        <div><h1>Página para ver los documentos</h1></div>
+        <a th:href="@{volver}">Volver</a>
+        <br/>
+        <h2><a th:href="@{/}" th:text="${'Principal'}">Ver archivos</a></h2>
+        <br/>hola
+        <img th:src="@{'/upload/'+${archivo.namefile}}"
+             style="width: 15%">
+        <br/>
+        
+        <!-- 
+        Iframe <img th:attr="src=${archivo}" th:text="${archivo}" width="500px" height="500px" title="ver documentos">
+        <br/>
+        embed <embed th:src="${archivo}" th:text="${archivo}" type="application/pdf" width="500px" height="500px" title="ver documentos"/>
+        <br/>
+        <br/>
+        embed <embed th:src="@{archivo}" th:text="${archivo}" type="application/pdf" width="500px" height="500px" title="ver documentos"/>
+        <br/>
+        -->
+    </body>
+</html>

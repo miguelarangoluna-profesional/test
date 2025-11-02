@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana registro equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Ventana registro compra</h1></div>
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <form th:action="@{/guardarcompra}" th:object="${compra}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="ordencompra" class="form-label">Orden de compra</label>
+            <input type="text" name="ordencompra" th:field="*{ordencompra}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('ordencompra')}" th:errors="*{ordencompra}">Error compra</span>
+            <br/>
+            <label for="valor" class="form-label">Valor</label>
+            <input type="text" name="valor" th:field="*{valor}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('valor')}" th:errors="*{valor}">Error valor</span>
+            <br/>
+            <input type="submit" name="guardar" value="Guardar"/>
+        </form>
+    </body>
+</html>

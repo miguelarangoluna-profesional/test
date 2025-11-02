@@ -1,0 +1,63 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Lista de equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Lista de equipos</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarequipo}" th:text="${'Agregar equipo'}">Agregar</a>
+        
+        <div th:if="${equipo != null and !equipo.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>[[#{equipo.codigo}]]</th>
+                            <th>Listar caracteristicas</th>
+                            <th>[[#{equipo.marca}]]</th>
+                            <th>[[#{equipo.modelo}]]</th>
+                            <th>[[#{equipo.descripcion}]]</th>
+                            <th>[[#{equipo.fecha}]]</th>
+                            <th>[[#{equipo.inventario}]]</th>
+                            <th>[[#{equipo.clasificacion}]]</th>
+                            <th>[[#{equipo.ordencompra}]]</th>
+                            <th>[[#{equipo.registroinvima}]]</th>
+                            <th>[[#{equipo.acciones}]]</th>
+                            <th>Agregar datos tecnicos</th>
+                            <th>Enviando datos</th>
+                            </thead>
+                            <tr th:each="equi : ${equipo}">
+                                <td th:text="${equi.codigo}">Mostrar codigo</td>
+                                <td>Mostrar codigo</td>
+                                <td th:text="${equi.descripcion}">Mostrar descripcion</td>
+                                <td th:text="${equi.modelo}">Mostrar modelo</td>
+                                <td th:text="${equi.marca}">Mostrar marca</td>
+                                <td th:text="${equi.fecha}">Mostrar fecha</td>
+                                <td th:text="${equi.inventario}">Mostrar fecha</td>
+                                <td th:text="${equi.clasificacion}">Mostrar fecha</td>
+                                <td th:text="${equi.ordencompra}">Mostrar fecha</td>
+                                <td th:text="${equi.registroinvima}">Mostrar fecha</td>
+                                <td><a th:href="@{/editarequipo/} + ${equi.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/eliminarequipos(codigo=${equi.codigo})}" th:text="Eliminar"/></td>
+                                <td><a th:href="@{/registrardatostecnicos/} + ${equi.codigo}" th:text="${'Registrar datos tecnicos'}"></a></td>
+                                <td><a th:href="@{/buscarmensaje(mensaje=${'hola'})}" th:text="${'Enviando parametros'}"></a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${equipo == null or equipo.empty}">
+            La lista de equipos está vacía
+        </div>
+        
+        
+        
+        
+    </body>
+</html>

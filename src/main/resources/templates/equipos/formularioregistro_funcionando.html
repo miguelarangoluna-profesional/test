@@ -1,0 +1,116 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla:: head">
+        <title>Ventana registro equipos</title>
+    </head>
+    <body>
+        <div><h1>Ventana registro equipos</h1></div>
+
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <!-- Button trigger modal -->
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            Agregar equipo
+        </button>
+        <a th:href="@{/ventana_equipo_servicio}">Ir relacion equipo_servicio</a><br/>
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Agregar equipo</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="formularioequipo" th:action="@{/guardarequipo}" th:object="${equipo}" method="post" enctype="multipart/form-data" >
+                            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                            <br/>
+                            <label for="descripcion" class="form-label">Descripcion</label>
+                            <input type="text" name="descripcion" th:field="*{descripcion}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error descripcion</span>
+                            <br/>
+                            <label for="marca" class="form-label">Marca:</label>
+                            <input type="text" name="marca" th:field="*{marca}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('marca')}" th:errors="*{marca}">Error marca</span>
+                            <br/>
+                            <label for="modelo" class="form-label">Modelo:</label>
+                            <input type="text" name="modelo" th:field="*{modelo}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('modelo')}" th:errors="*{modelo}">Error Apellido</span>
+                            <br/>
+                            <label for="fecha" class="form-label">Fecha:</label>
+                            <input type="date" name="fecha" th:field="*{fecha}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error fecha</span>
+                            <br/>
+                            <label for="clasificacion" class="form-label">Clasificación: </label>
+                            <input type="text" name="clasificacion" th:field="*{clasificacion}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('clasificacion')}" th:errors="*{clasificacion}">Error fecha</span>
+                            <br/>
+                            <label for="ordencompra" class="form-label">Orden de compra:</label>
+                            <input type="text" name="ordencompra" th:field="*{ordencompra}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('ordencompra')}" th:errors="*{ordencompra}">Error fecha</span>
+                            <br/>
+                            <label for="registroinvima" class="form-label">Registro Invima:</label>
+                            <input type="text" name="registroinvima" th:field="*{registroinvima}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('registroinvima')}" th:errors="*{registroinvima}">Error fecha</span>
+                            <br/>
+                            <label for="serie" class="form-label">Serie: </label>
+                            <input type="text" name="serie" th:field="*{serie}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('serie')}" th:errors="*{serie}">Error fecha</span>
+                            <br/>
+                            <label for="subgrupo" class="form-label">Sub grupo:</label>
+                            <input type="text" name="subgrupo" th:field="*{subgrupo}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('subgrupo')}" th:errors="*{subgrupo}">Error fecha</span>
+                            <br/>
+                            <label for="ubicacion" class="form-label"> Ubicación </label>
+                            <input type="text" name="ubicacion" th:field="*{ubicacion}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}">Error fecha</span>
+                            <br/>
+                            <label for="inventario" class="form-label"> Inventario </label>
+                            <input type="text" name="inventario" th:field="*{inventario}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('inventario')}" th:errors="*{inventario}">Error fecha</span>
+                            <br/>
+
+
+
+                            <label for="tipo-equipo">Tipo de equipo:</label>
+                            <select id="tipo-equipo" name="tipo-equipo" onchange="mostrarCampos()">
+                                <option value="">Seleccion</option>
+                                <option value="electronico">Equipo Electrónico</option>
+                                <option value="no-electronico">Equipo No Electrónico</option>
+                            </select>
+
+                            <div id="campos-electronico" class="hidden">
+                                <label for="voltaje">Voltaje:</label>
+                                <input type="text" id="voltaje" name="voltaje"/>
+
+                                <label for="corriente">Corriente:</label>
+                                <input type="text" id="corriente" name="corriente"/>
+
+                                <label for="frecuencia">Frecuencia:</label>
+                                <input type="text" id="frecuencia" name="frecuencia"/>
+                            </div>
+
+                            <div id="campos-no-electronico" class="hidden">
+                                <label for="observacion">Observación:</label>
+                                <textarea id="observacion" name="observacion"></textarea>
+                            </div>
+
+
+
+
+                            <label for="ruta" class="form-label">Imagen del equipo</label>
+                            <input type="file" name="imagenequipo"/>
+                            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </form>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        </div>
+
+
+
+    </body>
+</html>

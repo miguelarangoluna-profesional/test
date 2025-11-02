@@ -1,0 +1,51 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana formulaio servicioperiodo</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estiloservicioperiodo_css"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            
+            <h1>Ventana formulario servicioperiodo</h1>
+            
+            <section>
+                <div>
+                    <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+                </div>
+                <div class="formularioserivioperiodo">
+                    <form th:action="@{/guardarservicioperiodo}" th:object="${servicioperiodo}" method="post" >
+                        <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                        <br/>
+                        <select name="nombreservicio" class="form-select form-select-lg mb-3" aria-label=".form-select-lg">
+                            <option>Selecione servicio</option>
+                            <option th:each="servicio : ${listaservicio}"
+                                    th:value="${servicio.codigo}"
+                                    th:text="${servicio.tiposervicio}">
+                            </option>
+                        </select>
+                        <br/>
+                        <select name="nombreperiodo" class="form-select form-select-lg mb-3" aria-label=".form-select-lg">
+                            <option>Selecione frecuencia mantenimiento</option>
+                            <option th:each="periodo : ${listaperiodo}"
+                                    th:value="${periodo.codigo}"
+                                    th:text="${periodo.prueba}">
+                            </option>
+                        </select>
+                        <div>
+                            <input type="submit" name="guardar" value="Guardar"/>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,57 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999.xhtml">
+
+    <head>
+        <title>Lista ubicacion</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Lista de ubicaciones registradas</h1>
+                <a th:href="@{/}" th:text="${'Ir al index'}">Ir a la ventana principal</a>
+                
+            </header>
+            <section>
+                <nav>
+                    <a th:href="@{/agregarubicacion}" th:text="${'Agregar ubicacion para el servicio'}" >Agregar ubicacion</a>
+                </nav>
+                <div class="tabla">
+                    <div th:if="${ubicacion != null and !ubicacion.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <thead class="table-dark">
+                                            <th>Código</th>
+                                            <th>Descripcion</th>
+                                            <th sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')">Estados</th>
+                                        </thead>
+                                        <tr th:each="ubi,item : ${ubicacion}">
+                                            <td th:text="${item.count}">Mostrar codigo</td>
+                                            <td th:text="${ubi.descripcion}">Mostrar anogarantia</td>
+                                            <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')"><a th:href="@{/editarubicacion/} + ${ubi.codigo}" th:text="Editar"/>
+                                                <a th:href="@{/eliminarubicacion(codigo=${ubi.codigo})}" th:text="Eliminar"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="validacion">
+                    <div th:if="${ubicacion == null or ubicacion.empty}">
+                        La lista de ubicacion está vacía
+                    </div>        
+                </div> 
+            </section>
+        </div>
+    </body>
+</html>

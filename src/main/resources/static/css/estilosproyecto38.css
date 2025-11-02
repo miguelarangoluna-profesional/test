@@ -1,0 +1,37 @@
+body{
+    width: 900px;
+    height: 800px;
+    border: solid;
+    margin: 0 auto;
+}
+
+.principal{
+    background: greenyellow;
+    padding: 10px;
+    margin: 0 auto;
+    
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items:center;
+}
+.principal .encabezado h1 img{
+    width: 200px;
+}
+.enlaces{
+    display: flex;
+    border: solid 3px;
+    align-content: space-around;
+    align-items:center;
+    justify-content: space-between;
+}
+
+.presentacioninformacion{
+    background: gray;
+    font-size: 12px;
+    width: 100%;
+    overflow: auto;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Ventana registro equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/estilosequipos.css}"/>
+    </head>
+    <body>
+        <div><h1>Ventana relacion equipo servicio</h1></div>
+
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <form class="formularioequipo" th:action="@{/guardarequipo_servicio}" th:object="${equipo_servicio}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="selecionequipo">Selección de equipo</label>
+            <select name="seleccionequipo">
+                <option th:text="${'Seleccione equipo'}"></option>
+                <option th:each="equi : ${selecequipo}"
+                        th:text="${equi.descripcion}"
+                        th:value="${equi.codigo}">
+                </option>
+            </select>
+            <br/>
+            <label for="selecionservicio">Selección de servicio</label>
+            <select name="seleccionservicio">
+                <option th:text="${'Seleccione servicio'}"></option>
+                <option th:each="ser : ${selecservicio}"
+                        th:text="${ser.tiposervicio}"
+                        th:value="${ser.codigo}">
+                </option>
+            </select>
+            <br/>
+            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </form>
+    </body>
+</html>

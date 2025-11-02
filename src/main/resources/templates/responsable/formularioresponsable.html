@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana registro responsable</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Ventana registro responsable</h1></div>
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <form th:action="@{/guardaresponsable}" th:object="${responsable}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="nombre" class="form-label">Nombres: </label>
+            <input type="text" name="nombre" th:field="*{nombre}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error compra</span>
+            <br/>
+            <label for="valor" class="form-label">Apellidos: </label>
+            <input type="text" name="apellido" th:field="*{apellido}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}">Error valor</span>
+            <br/>
+            <label for="valor" class="form-label">Correo: </label>
+            <input type="email" name="correo" th:field="*{correo}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}">Error valor</span>
+            <br/>
+            <label for="valor" class="form-label">Cargo: </label>
+            <input type="text" name="cargo" th:field="*{cargo}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}">Error valor</span>
+            <br/>
+            <input type="submit" name="guardar" value="Guardar"/>
+        </form>
+    </body>
+</html>

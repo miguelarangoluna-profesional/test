@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Validacion de condiciones</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    </head>
+    <body style="background: yellowgreen;width: 700px;height: 600px;margin: 0 auto;padding: 12px;border: solid 1px;display:block;justify-content: center;align-items: center;">
+
+
+        <a th:href="@{/}">Volver al principal</a>
+        <h1>Formulario para prueba de insertar campos</h1>
+        <div style="border: solid 1px;width: 300px;margin: 12px;padding: 7px;display: flex;justify-content: left;align-items: center;">
+            <form id="miFormulario" th:action="@{/pruebaformulario}" method="post" th:object="${prueba}" >
+
+                <label>Nombre de responsable </label><input type="text"><br>
+                <label>Tiene garantia el equipo? </label><br><select id="opciones">
+                    <option value="opcion1">Si</option>
+                    <option value="opcion2">No</option>
+                </select>
+
+                <div id="camposOpcion1" style="display:none;">
+                    <!-- Aquí van los campos para la opción 1 -->
+                    Periodo: <input type="text" name="periodo" placeholder=""><br>
+                    Fecha del proveedor: <input type="date" name="fecha" placeholder="Fecha del proveedor preventivo"><br>
+                    Correo: <input type="email" name="correo" placeholder="Correo"><br> 
+                </div>
+                <br>
+                <div id="camposOpcion2" style="display: none;">
+                    <!-- Aquí van los campos para la opción 2 -->
+                    Nombre: <input type="text" name="nombre" placeholder="nombre"><br>
+                    Apellido: <input type="text" name="apellido" placeholder="apellido"><br>
+                    Salario: <input type="text" name="salario" placeholder="salario"><br>
+                </div><br>
+                <button type="submit">Enviar</button>
+            </form>    
+        </div>
+
+        <br>
+
+        <div th:if="${7<7}">
+            <p>6 es menor que 7</p>
+            <select value="garantiaestado" id="opciones">
+                <option value="opcion1" th:text="${'Opcion si'}">Opción 1</option>
+                <option value="opcion2" th:text="${'Opcion no'}">Opción 2</option>
+            </select>
+        </div>
+        <br>
+        <hr>
+        <p th:if="${6>5}" th:text="'Cierto'">Verdadero</p>
+        <script th:inline="javascript">
+            $(document).ready(function () {
+                $('#opciones').change(function () {
+                    var opcionSeleccionada = $(this).val();
+                    if (opcionSeleccionada === 'opcion1') {
+                        $('#camposOpcion1').show();
+                        $('#camposOpcion2').hide();
+                    } else if (opcionSeleccionada === 'opcion2') {
+                        $('#camposOpcion1').hide();
+                        $('#camposOpcion2').show();
+                    }
+                });
+            });
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,61 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana lista servicioperiodo</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estiloservicioperiodo_css"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+
+        <div class="container">
+            <nav>
+                <h1>Ventana lista servicioperiodo</h1>
+            </nav>
+            <section>
+                <nav class="enlacesnavegar">
+                    <a th:href="@{/}">Ventana principal</a>
+                    <a th:href="@{/registrarservicioperiodo}">Agregar servicioperiodo</a>
+                </nav>
+                <div th:if="${servicioperiodo != null and !servicioperiodo.empty}">
+                    
+                    
+                    <table style="font-size: 8px" border="1" class="table">
+                        <caption>lista de servicios periodos</caption>
+                        <thead class="table-dark">
+
+                            <th th:text="${'Items'}">Items</th>
+                            <th th:text="${'Servicio'}">Codigo</th>
+                            <th th:text="${'Periodo'}"></th>
+                            <th th:text="${'Cronograma'}"></th>
+                            <th th:text="${'Acciones'}"></th>
+                        </thead>
+                        <tr th:each="serviperio : ${servicioperiodo}">
+                            <td th:text="${serviperio.codigo}">Mostrar codigo</td>
+                            <td th:text="${serviperio.servicio.tiposervicio}">Mostrar fecha</td>
+                            <td th:text="${serviperio.periodicidad.prueba}">Mostrar fecha</td>
+                            <td th:text="${serviperio.periodicidad.descripcionperiodicidad}">Mostrar fecha</td>
+                            
+                            <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" >
+                                <a th:href="@{/editarservicioperiodo/} + ${serviperio.codigo}" th:text="Editar"/>
+                                <a th:href="@{/eliminarservicioperiodo(codigo=${serviperio.codigo})}"
+                                   th:text="Eliminar"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div th:if="${servicioperiodo == null or servicioperiodo.empty}">
+                    La lista de servicioperiodos está vacía
+                </div>
+
+            </section>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana proveedor</title>
+    <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilosproveedores_css"></th:block>
+</head>
+<body>
+    <div class="container">
+        <h1>Ventana registro proveedor</h1> 
+        <nav>
+            <a th:href="@{/}">Ir al principal</a><br/>
+        </nav>
+        <section class="formularioproveedores"> 
+            <form th:action="@{/guardarproveedor}" th:object="${proveedor}" method="post" >
+                <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                <br/>
+                <label for="nit" class="form-label">Nit</label>
+                <input type="text" name="nit" th:field="*{nit}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('nit')}" th:errors="*{nit}">Error descripcion</span>
+                <br/>
+                <label for="razonsocial" class="form-label">Razon social</label>
+                <input type="text" name="razonsocial" th:field="*{razonsocial}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('razonsocial')}" th:errors="*{razonsocial}">Error marca</span>
+                <br/>
+                <label for="digitoverificacion" class="form-label">Digito de verificacion</label>
+                <input type="text" name="digitoverificacion" th:field="*{digitoverificacion}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('digitoverificacion')}" th:errors="*{digitoverificacion}">Error descripcion</span>
+                <br/>
+                <label for="telefono" class="form-label">Telefono</label>
+                <input type="text" name="telefono" th:field="*{telefono}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}">Error descripcion</span>
+                <br/>
+                <label for="direccion" class="form-label">Direccion</label>
+                <input type="text" name="direccion" th:field="*{direccion}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}">Error descripcion</span>
+                <br/>
+                <label for="correo" class="form-label">Correo</label>
+                <input type="text" name="correo" th:field="*{correo}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}">Error descripcion</span>
+                <br/>
+                <input type="submit" name="guardar" value="Guardar"/>
+            </form>
+        </section>
+    </div>
+
+
+
+</body>
+</html>

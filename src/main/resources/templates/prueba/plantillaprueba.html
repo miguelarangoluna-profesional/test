@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <title>Formulario de practica</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Ventanilla plantilla prueba1</h1>
+        <form th:action="@{/guardarpruebaopciones}" th:object="${actividad}" method="post">
+            <div th:each="tarea,contador : ${actividades}">
+                <p th:text="${tarea.descripcionactividad}"></p><input type="text" th:field="*{descripcionactividad}" name="descripcion" />
+                <p th:text="${'Estado'}"></p><input type="checkbox" th:field="*{estado}" name="estado" />
+                <hr/>
+                <label>Estado1</label>
+                <input type="checkbox" th:field="*{estado}" value="completada" />
+                <label th:for="completada">Completada</label>
+
+                <input type="checkbox" th:field="*{estado}" value="pendiente" />
+                <label th:for="pendiente">Pendiente</label>
+                <div>
+                    Si   <input type="radio" th:field="*{condicion}" value="si" name="estado+${contador.count}" />
+                    No   <input type="radio" th:field="*{condicion}" value="no" name="estado+${contador.count}" />
+                    NA   <input type="radio" th:field="*{condicion}" value="na" name="estado+${contador.count}" />
+                </div>
+                <label th:for="pendiente">Pendiente</label>
+            </div>
+            <button type="submit">Guardar</button>
+        </form>
+        <hr/>
+        <form th:action="@{/guardarpruebaopciones1}" method="post">
+            <table>
+                <tr>
+                    <th>Tarea</th>
+                    <th>Seleccionar</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr th:each="tarea, consecutivo : ${actividades}">
+                    <td th:text="${tarea.descripcionactividad}">Nombre de la tarea</td>
+                    <td>
+                    <!-- <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="SII" th:checked="${tarea.descripcionactividad == 'SI'}" /> Sí
+                        <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO" th:checked="${tarea.descripcionactividad == 'NO'}"/> No
+                        <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO_APLICA" th:checked="${tarea.descripcionactividad == 'NO_APLICA'}"/> No aplica
+                    -->
+                        <input type="radio" th:name="selecciones[__${consecutivo.count}__]" th:value="SI" /> Sí
+                        <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO" /> No
+                        <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO_APLICA" /> No aplica
+                    </td>
+                    <td th:text="${tarea.fecha_registro}"></td>
+                </tr>
+            </table>
+            <button type="submit">Guardar</button>
+        </form>
+
+    </body>
+</html>

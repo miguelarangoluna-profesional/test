@@ -1,0 +1,96 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana prueba</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloplantillageneral_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilocronogramamanto_css}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <h1>Lista prueba</h1>
+        <h2 th:text="${entidad?.cronogra?.equip?.descripcion}"></h2>
+        
+        <!-- 
+        <div th:if="${lista != null and !lista.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                                <th>Codigo</th>
+                                <th>Equipo</th>
+                                <th>Sistema</th>
+                                <th>Actividad</th>
+                                <th>Acciones</th>
+                            </thead>
+
+                            <tr th:each="listcronosis : ${lista}">
+                                <td th:text="${listcronosis.codigo}">Mostrar codigo</td>
+                                <!--<td th:text="${listcronosis.cronogra.equip.descripcion}">Mostrar equipo</td> 
+                                <td th:text="${listcronosis?.cronogra?.equip?.descripcion}">Mostrar equipo</td>
+                                <td th:text="${listcronosis?.sisteema?.descripcion}">Mostrar descripcion</td>
+                                <!-- Iterar sobre la lista de actividades 
+                                <td>
+                                    <ul>
+                                        <li th:each="actividad : ${listcronosis?.sisteema?.listasistema}">
+                                            <span th:text="${actividad?.descripcionactividad}">Mostrar actividad</span>
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a class="btn btn-primary" th:href="@{/editar_rcs/} + ${listcronosis.codigo}" th:text="Editar"></a>
+                                    <a class="btn btn-secondary" th:href="@{/eliminar_rcs(codigo=${listcronosis.codigo})}" th:text="Eliminar"></a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div> 
+                                
+                                <div th:if="${lista == null or lista.empty}">
+            La lista de la relación cronograma sistema está vacía
+        </div>-->
+                                
+                                
+        <br/>
+        <section class="formulariocronograma form-control">
+                <form th:action="@{/guardarcronogramasistema}" th:object="${relacioncronosist}" method="post" >
+                    <div>
+                        <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                        <div>
+                            <select name="selectcronograma" class="form-select">
+                                <option>Seleccione cronograma</option>
+                                <option th:each="selectcrono : ${listacronograma}"
+                                        th:text="${selectcrono?.equip?.descripcion}"
+                                        th:value="${selectcrono?.codigo}">
+                                </option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <select name="selectsistema" class="form-select">
+                                <option>Seleccione sistema</option>
+                                <option th:each="selectsistema : ${listasistema}"
+                                        th:text="${selectsistema?.descripcion}"
+                                        th:value="${selectsistema?.codigo}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="boton d-flex justify-content-center">
+                            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                        </div> 
+                    </div>
+                </form>
+            </section>
+        
+    </body>
+</html>

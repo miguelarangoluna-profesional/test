@@ -1,0 +1,122 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Lista de equipos</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosequipos_css"></th:block>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+            <div class="row">
+                <aside th:include="layout/plantillageneral:: barralateralleft" class="col-3"></aside>
+                <div class="col-9">
+                    <nav class="navegacionequipos">
+                        <a th:href="@{/}" th:text="${'Ir a principal'}">Ir al principal</a>
+                        <a th:href="@{/agregarequipo}" th:text="${'Agregar equipo'}">Agregar</a>
+                        <form th:action="@{/busquedaporQuery}" method="get">
+                            Nombre a buscar: <input type="text" name="buscartexto">
+                                <input value="Buscar texto" type="submit">
+                        </form>
+                        <a th:href="@{/busquedaporQuery}" th:text="${'Busqueda Query'}"></a>
+                    </nav>
+                    <section>
+                        <div class="presentacioninformacion">
+                            <div th:if="${equipo != null and !equipo.empty}">
+                                <div class="container">
+                                    <p th:if="${#authentication != null}"
+                                       th:text="'El usuario tiene el rol: ' + ${#authentication.authorities[0]}">
+                                        No hay roles disponibles
+                                    </p>
+                                    <p th:if="${#authentication == null}">
+                                        Usuario no autenticado
+                                    </p>
+
+                                    <div sec:authorize="isAuthenticated()">
+                                        <p>Usuario autorizado</p>
+
+                                    </div>
+                                    <div sec:authorize="hasRole('ROLE_admin')">
+                                        <p>El contenido es solo para el rol admin</p>
+
+                                    </div>
+                                    <div sec:authorize="hasRole('ROLE_operativo')">
+                                        <p>El contenido es solo para el rol operativo</p>
+
+                                    </div>
+                                    <div class="tablaequipos row">
+                                        <div class="col">
+                                            <table style="font-size: 8px" border="1" class="table">
+                                                <caption>lista de equipos registrados</caption>
+                                                <thead class="table-dark">
+                                                    <th>[[#{equipo.codigo}]]</th>
+                                                    <th>Listar caracteristicas</th>
+                                                    <th>Nombre equipo</th>
+                                                    <th>SERVICIO</th>
+                                                    <th>INVENTARIO</th>
+                                                    <th>CLASIFICACIÓN</th>
+                                                    <th>OC</th>
+                                                    <th>[[#{equipo.registroinvima}]]</th>
+                                                    <th sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')">[[#{equipo.acciones}]]</th>
+                                                    <th>Estado del equipo si tiene servicio asignado</th>
+                                                    <th sec:authorize="hasRole('ROLE_operativo') or hasRole('ROLE_admin')" >Enviando datos</th>
+                                                    <th>ESTADO</th>
+                                                </thead>
+                                                <tr th:each="equi : ${equipo}">
+                                                    <td th:text="${equi.codigo}">codigo equipo</td>
+                                                    <td><a th:href="@{/asignarperiodo(codigo=${equi.codigo})}"
+                                                           th:text="${'Asignar periodo al equipo'}">Lista caracteristicas</a></td>
+                                                    <td th:text="${equi.descripcion}">Nombre equipo</td>
+                                                    <td th:text="${equi.descripcion}"></td><!-- equi.relacionservicio.tiposervicio   equi.descripcion-->
+                                                    <td th:text="${equi.inventario}">Inventario</td>
+                                                    <td th:text="${equi.clasificacion}">Clasificacion</td>
+                                                    <td th:text="${equi.ordencompra}">Orden de compra</td>
+                                                    <td th:text="${equi.registroinvima}">Registro invima</td>
+                                                    <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" >
+                                                        <a th:href="@{/editarequipo/} + ${equi.codigo}" th:text="Editar"/>
+                                                        <a th:href="@{/eliminarequipos(codigo=${equi.codigo})}"
+                                                           th:text="Eliminar"/>
+                                                    </td>
+                                                    <td>
+                                                        <a th:if="${equi.estado == 'no asignado'}" th:href="@{/cronograma/} + ${equi.codigo}" th:text="${'Asignar servicio'}"></a>
+                                                        <p th:unless="${equi.estado == 'no asignado'}" th:text="${'Asignado'}" >Estado th:if y th:unles</p>
+                                                    </td>
+                                                    <td sec:authorize="hasRole('ROLE_operativo') or hasRole('ROLE_admin')">
+                                                        <a sec:authorize="hasRole('ROLE_admin') or hasRole('ROLE_operativo')" th:href="@{/buscarmensaje(mensaje=${'hola'})}"
+                                                           th:text="${'Enviando parametros'}"></a><br />
+                                                        <a sec:authorize="hasRole('ROLE_admin') or hasRole('ROLE_admin')" th:href="@{/muestraimagen/}+${equi.codigo}"
+                                                           th:text="${'Visualizar imagen'}"></a><br />
+                                                        <a sec:authorize="hasRole('ROLE_admin') or hasRole('ROLE_admin')" th:href="@{/subirimagen/}+${equi.codigo}"
+                                                           th:text="${'Cargar imagen'}"></a>
+                                                        <a sec:authorize="hasRole('ROLE_admin') or hasRole('ROLE_admin')" th:href="@{/registrofecha}" th:text="${'REGISTRO FECHA'}"></a>
+                                                    </td>
+                                                    <td>
+                                                        <a th:if="${equi.estado == 'no asignado'}" th:href="@{/asignarservicio}" th:text="${'Prueba de estado th:if'}"></a>
+                                                        <p th:unless="${equi.estado == 'no asignado'}" th:text="${'Estado th:unless'}" >estado asignado</p>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div th:if="${equipo == null or equipo.empty}">
+                                La lista de equipos está vacía
+                            </div>
+                    </section>
+                </div>
+            </div>
+            <footer th:replace="layout/plantillageneral::piepagina"></footer>
+        </div>
+    </body>
+</html>

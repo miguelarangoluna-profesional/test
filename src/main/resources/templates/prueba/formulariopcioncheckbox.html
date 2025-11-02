@@ -1,0 +1,110 @@
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Formulario con Checklist</title>
+    </head>
+    <body>
+        <form th:action="@{/formulario}" th:object="${opciones}" method="post">
+            <table border="1">
+                </body>
+                <thead>
+                <caption>Datos
+             <!-- <div th:each="ob : ${opciones}">
+                      <p th:text="${ob.seleccionado}"></p>
+                    </div>-->
+                </caption>
+                    <tr>
+                        <th>campo1</th>
+                        <th>Seleccionar</th>
+                        <th>Descripción</th>
+                        <th>Opción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="opciones, contador : ${opciones}">
+                        <td>
+                            <input type="text" th:field="*{[${descripcion}].descripcion}" />nombre 
+                            <!-- <input type="checkbox" th:text="${opcion.seleccionado}" /> <input type="checkbox" th:field="*{[__${iterStat.index}__].seleccionado}" />    <input type="checkbox" th:text="${opcion.seleccionado}" />-->
+                        </td>
+                        <td th:text="${opcion.nombre}"></td>
+                        <td th:text="${contador.size}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button type="submit">Enviar</button>
+        </form>
+        <hr/>
+        <!-- 
+        
+         <div th:each="p : ${prueba}">
+                <p th:text="${p.nombre}"></p>
+                <p th:text="${p.apellido}"></p>
+                <p th:text="${p.codigo}"></p>
+                <p th:text="${p.correo}"></p>
+                <p th:text="${p.fecha}"></p>
+            </div>
+        -->
+
+
+        <!-- 
+        <div>
+            <p th:text="${prueba}"></p>
+            <p th:text="${prueba.nombre}"></p>
+            <p th:text="${prueba.apellido}"></p>
+            <p th:text="${prueba.codigo}"></p>
+            <p th:text="${prueba.correo}"></p>
+            <p th:text="${prueba.fecha}"></p>
+        </div>
+        
+        
+        -->
+        <div th:object="${prueba}">
+            <p th:text="*{nombre}"></p>
+            <p th:text="*{apellido}"></p><!--  -->
+            <p th:text="*{codigo}"></p>
+            <p th:text="*{correo}"></p>
+            <p th:text="*{fecha}"></p>
+        </div>
+        <hr/>
+        <div th:each="lista : ${practica}">
+            <p th:text="${lista.nombre}"></p>
+            <p th:text="${lista.apellido}"></p><!--  -->
+            <p th:text="${lista.codigo}"></p>
+            <p th:text="${lista.correo}"></p>
+            <p th:text="${lista.fecha}"></p>
+        </div>
+        <hr/>
+        <table border="1">
+            <caption>Lista de practicas</caption>
+            <thead>
+                <tr>
+                    <th>Contador</th>
+                    <th>Index</th>
+                    <th>Even</th>
+                    <th>Odd</th>
+                    <th>Firts</th>
+                    <th>Last</th>
+                    <th>Codigo</th>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Salario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each = "lista,contador : ${practica1}">
+                    <td th:text="${contador.count}"></td>
+                    <td th:text="${contador.index}"></td>
+                    <td th:text="${contador.even}"></td>
+                    <td th:text="${contador.odd}"></td>
+                    <td th:text="${contador.first}"></td>
+                    <td th:text="${contador.last}"></td>
+                    <td th:text="${lista.codigo}"></td>
+                    <td th:text="${lista.nombre}"></td>
+                    <td th:text="${lista.apellido}"></td>
+                    <td th:text="${lista.salario*(0.5+1)}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </body>
+</html>
+

@@ -1,0 +1,40 @@
+<html>
+    <head>
+        <title>formulario reporte</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Formulario reportes</h1></div>
+        <form th:action="@{/guardareportes}" th:object="${reporte}" method="post" >
+            <div>
+                <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                <div class="campos d-flex justify-content-between">
+                    <div class="d-grid justify-content-around">
+                        <label for="recordarme" class="form-label">tarea</label>
+                        <input type="text" name="tarea" th:field="*{tarea}" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('tarea')}" th:errors="*{tarea}">Error descripcion</span>
+                    </div>
+                    <div class="d-grid justify-content-around">
+                        <label for="fecha" class="form-label">Fecha de registro</label>
+                        <input type="text" name="fechareporte" th:field="*{fechareporte}" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error descripcion</span>
+                    </div>
+                    <div class="d-grid justify-content-around">
+                        <label for="fecha" class="form-label">Fecha de registro</label>
+                        <input type="text" name="fechareporte" th:field="*{fechareporte}" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error descripcion</span>
+                    </div>
+                    <div class="d-grid justify-content-around">
+                        <label for="fecha" class="form-label">Estado</label>
+                        <input type="text" name="estado" th:field="*{estado}" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}">Error descripcion</span>
+                    </div>
+                </div>
+                <div class="boton d-flex justify-content-center">
+                    <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                </div> 
+            </div>
+        </form>
+    </body>
+</html>

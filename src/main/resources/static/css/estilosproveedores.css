@@ -1,0 +1,24 @@
+.navegacionproveedores{
+    background:  #d2f991 ;
+    display: flex;
+    justify-content: space-around;
+}
+
+.formularioproveedores{
+    display: grid;
+    margin: 0 auto;
+    font-size: 12px;
+    align-content: center ;
+    width: 50%;
+    height: 80%;
+    background:  #d2f991 ;
+}
+
+.table{
+    font-size: 12px;
+    
+}
+
+section{
+    overflow: scroll;
+}

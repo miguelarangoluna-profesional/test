@@ -1,0 +1,76 @@
+.registro{
+    width: 450px;
+    height: 450px;
+    border: solid 1px;
+    padding: 12px;
+    margin: 32px;
+    margin: auto;
+    background-color: beige;
+}
+
+.registroventana{
+    width: 150px;
+}
+input{
+    width: 100px;
+    flood-opacity: right;
+}
+.etiregistro{
+    width: 200px;
+
+}
+div{
+    float:left;
+    width: 120px;
+    padding: 5px;
+}
+.etiquetavolver{
+    width: 200px;
+    color: green;
+}
+#registroingreso{
+    width: 450px;
+    height: 450px;
+    border: solid 1px;
+    padding: 12px;
+    margin: 32px;
+    margin: auto;
+    background-color: beige;
+}
+#registroingreso{
+   background: greenyellow; 
+}
+#registroingreso h1 strong{
+    background: greenyellow; 
+    color: blue;
+    font-size: 54px;
+    margin-right: -122px;
+ }
+#registro h1 strong{
+    color: blue;
+    font-size: 54px;
+    margin-right: -122px;
+    
+}
+
+h1{
+    color: red;
+    font-size: 35px;
+}
+input{
+    margin: 4px;
+    
+}
+
+.eti{
+    width: 100px;
+}
+
+body{
+    background: orange;
+    margin:132px;
+}
+.caja{
+    width: 350px;
+}
+

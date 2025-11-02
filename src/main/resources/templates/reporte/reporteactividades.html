@@ -1,0 +1,66 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Reporte mantenimiento</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header class="d-grid justify-content-around align-content-center">
+                <div>
+                    <img src="../imagenes/manto.jpg" alt="mantenimientopreventivo"><h1>Reporte de actividades</h1>
+                </div>
+                <div>
+                    <a th:href="@{/}" th:text="${'Ir al menú principal'}"></a>
+                </div>
+            </header>
+            <section>
+                <p th:text="|El codigo de la notificacion es: ${codigonotificador}|"></p>
+                <p th:text="|La fecha de programada es: ${fechanotificador}|"></p>
+                <span>Operario: 
+                    <p th:text="${nombreoperario}"></p></span>
+                <br/>
+                <label>Codigo mantenimiento: 
+                    <p th:text="${codigomantenimiento}"></p></label>
+                <form th:action="@{/guardareportemantenimiento1}" method="post">
+                    <input type="hidden" th:name="codigomantenimiento" th:value="${codigomantenimiento}">
+                        <table class="table" >
+                            <thead>
+                                <th>Tarea</th>
+                                <th>Estado de tareas</th>
+                            </thead>
+                            <tr th:each="tarea, consecutivo : ${actividad}">
+                                <td th:text="${tarea.Tarea}">Nombre de la tarea</td>
+                                <td class="d-flex justify-content-around">
+                                    <input type="radio" th:attr="name=${tarea.Tarea}" th:value="Realizado" th:text="${'Realizado'}"/>
+                                    <input type="radio" th:attr="name=${tarea.Tarea}" th:value="No_realizado" th:text="${'No realizado'}"/>
+                                    <input type="radio" th:attr="name=${tarea.Tarea}" th:value="No_aplica" th:text="${'No aplica'}"/>
+                                </td>
+                                <td>
+                                    <input type="hidden" name="codigoMantenimiento" th:value="${codigomanto.codigo}">
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <input type="textarea" th:text="${'Estado en que se encuentra el equipo'}" name="observacion" rows="7" cols="15"/>
+                        <br/>
+                        <br/>
+                        <p th:text="${'Observaciones despues del servicio:'}"></p>
+                        <textarea name="observaciondespueservicio" rows="5" cols="60"></textarea> 
+                        <br/>
+                        <input type="hidden" th:name="cod_notificador" th:value="${codigonotificador}"/>
+                        <input type="hidden" th:name="agendafecha" th:value="${fechanotificador}"/>
+                        <input type="hidden" th:name="codemanto" th:value="${codigomantenimiento}"/>
+                        <p th:text="|El codigo de la notificacion es: ${codigonotificador}|"></p>
+                        <p th:text="|La fecha de programada es: ${fechanotificador}|"></p>
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                </form>
+            </section>
+        </div>
+    </body>
+</html>

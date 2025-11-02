@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 6.19.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report5" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="bc4baa25-2421-4067-94ed-254741960d88">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<parameter name="fechacreacion" class="java.util.Date"/>
+	<parameter name="fecha" class="java.util.Date"/>
+	<parameter name="titulo" class="java.lang.String"/>
+	<parameter name="codigoequipo" class="java.lang.Integer"/>
+	<parameter name="descripcionserviciorealizado" class="java.lang.String"/>
+	<parameter name="fechahoraminutosegundo" class="java.sql.Timestamp"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT mp.codigo,
+	ubi.descripcion,
+	asig.fecha,
+	se.tiposervicio,
+	eq.descripcion,
+	op.nombrepersona,
+	re.tarea,
+	re.fecha,
+	op.cargo,
+	re.estado
+FROM reporte re
+	inner join mantenimientopreventivo mp ON 
+	 re.cod_reporte = mp.codigo 
+	inner join cronograma cr ON 
+	 cr.codigo = mp.cod_cronograma 
+	inner join equipo eq ON 
+	 eq.codigo = cr.cod_equipo 
+	inner join servicio se ON 
+	 se.codigo = eq.cod_servicio 
+	inner join asignacion asig ON 
+	 asig.cod_servicio = se.codigo 
+	inner join periodicidad per ON 
+	 per.codigo = asig.cod_periodo 
+	inner join ubicacion ubi ON 
+	 ubi.codigo = asig.cod_ubicacion 
+	inner join operario op ON 
+	 op.codigo = mp.cod_operario 
+WHERE 
+	 re.cod_reporte = $P{codigoequipo}]]>
+	</queryString>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ubicacion"/>
+	</field>
+	<field name="fecha" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="asignacion"/>
+	</field>
+	<field name="tiposervicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tiposervicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="tiposervicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="servicio"/>
+	</field>
+	<field name="COLUMN_5" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="equipo"/>
+	</field>
+	<field name="nombrepersona" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombrepersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombrepersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="operario"/>
+	</field>
+	<field name="tarea" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tarea"/>
+		<property name="com.jaspersoft.studio.field.label" value="tarea"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="COLUMN_8" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="cargo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="operario"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<group name="nombrepersona">
+		<groupExpression><![CDATA[$F{nombrepersona}]]></groupExpression>
+	</group>
+	<group name="tarea">
+		<groupExpression><![CDATA[$F{tarea}]]></groupExpression>
+	</group>
+	<group name="fecha">
+		<groupExpression><![CDATA[$F{fecha}]]></groupExpression>
+	</group>
+	<group name="cargo">
+		<groupExpression><![CDATA[$F{cargo}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="84" splitType="Stretch">
+			<staticText>
+				<reportElement x="93" y="0" width="347" height="79" uuid="81d46a73-ad6b-4526-b1d4-4536d8270322"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="33" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CLINICA VICTORIA]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="1" width="80" height="76" uuid="e0a63301-c47e-498f-8863-14cbdbc84180"/>
+				<imageExpression><![CDATA["/Users/miguelarcadioarangoluna/Desktop/Logoclinicavictoria.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="440" y="0" width="130" height="27" uuid="3420429f-0cfe-4cd6-b4e6-70563bb5097d"/>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Registro mantenimiento preventivo equipos medicos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="60" width="100" height="19" uuid="d560e8fb-1053-4c77-8e50-386fdc222e7f"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Versión 1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="40" width="100" height="19" uuid="18706396-23fb-4182-af60-3bb07c8c96b2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<text><![CDATA[Año: 12-Dic-2024]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="139" splitType="Stretch">
+			<staticText>
+				<reportElement x="95" y="0" width="475" height="30" uuid="c0c5dca0-d272-4551-881a-be6c4e89a90f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Somos expertos en brindar asistencia médica profesional confiable a todos los pacientes víctimas de accidentes de tránsito y accidentes laborales]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="34" width="115" height="20" uuid="bfb5f124-dfce-49a9-bd9a-28a5d2c2a8cd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombrepersona}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="34" width="100" height="20" uuid="ddbaf128-2914-4175-8db7-2d8c2b8967fe"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Responsable]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="4" width="93" height="26" uuid="b937b284-14ed-4300-97fc-8ea98c5f895d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fecha}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="57" width="100" height="13" uuid="4397a4b3-2830-47cd-952b-36a9e0d9e19b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[SERVICIO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="1" y="72" width="100" height="14" uuid="0948fa35-f3ec-4ed5-834f-0e339aed2fe8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{tiposervicio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="103" y="57" width="100" height="13" uuid="b05b5d23-44e8-43d2-b4b4-2d826e067872"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[UBICACIÓN]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="103" y="72" width="100" height="14" uuid="e5df92ec-9367-45f3-88d0-ee440157db1c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="205" y="72" width="100" height="14" uuid="e0244a5f-3b6e-4348-a3c9-7f50c5c1ce2a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{COLUMN_5}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="205" y="57" width="100" height="13" uuid="7e75c733-cab7-47b3-a526-f2d6a451d4d0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[EQUIPO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="305" y="57" width="70" height="13" uuid="20f77013-f164-4a64-a552-9a9a1c778cd3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c6eb99d9-c258-4e26-b0ae-b26db81eb188"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="305" y="72" width="70" height="14" uuid="38d03284-6f85-43ce-ae7a-23e001cc06ca">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c6eb99d9-c258-4e26-b0ae-b26db81eb188"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="375" y="57" width="75" height="13" uuid="dfdb923f-15a0-4d36-a8c9-c1c4af391647">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="181b362a-ec95-4f04-a69f-6c3380df4f7e"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[CARGO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="375" y="72" width="75" height="14" uuid="98dd59fc-a43e-4bb2-9e61-8a57842c36e1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="181b362a-ec95-4f04-a69f-6c3380df4f7e"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="100" width="370" height="20" uuid="8dec45fa-c278-4b06-abeb-5ef533ebbab7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{titulo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="34" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="290" height="20" uuid="a5d85c92-a5cc-4ee2-b2f8-1e2ce4d711f7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c3b7e28a-20f5-4c63-b64d-a9356fa81c20"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ACTIVIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="291" y="0" width="79" height="20" uuid="c9a0a242-eb0d-4419-9209-7ce50b17aa9f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1ff3dbad-db89-4da6-937b-25666877b252"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="370" y="0" width="80" height="20" uuid="3c8a43e3-5bb0-4ebc-a051-9c4847801f6e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Fecha con HMS]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement x="-2" y="0" width="290" height="20" uuid="6dcd833e-d29c-44fa-9dc6-8e0ee9d78dad">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c3b7e28a-20f5-4c63-b64d-a9356fa81c20"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{tarea}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="0" width="79" height="20" uuid="e352422d-3a7a-449c-bc91-7f6068f2ce1d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1ff3dbad-db89-4da6-937b-25666877b252"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="0" width="130" height="30" uuid="e6969594-3512-4814-b2ff-248522a7365e"/>
+				<textFieldExpression><![CDATA[$P{fechahoraminutosegundo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="51" splitType="Stretch">
+			<staticText>
+				<reportElement x="-18" y="2" width="588" height="18" uuid="fb108b72-f1d5-4dd7-9648-1255b45a378a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[DESCRIPCIÓN DEL SERVICIO REALIZADO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="-18" y="21" width="588" height="30" uuid="b569b374-6872-49df-a251-df287aa6e49b"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{descripcionserviciorealizado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="40" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="60" splitType="Stretch"/>
+	</summary>
+</jasperReport>

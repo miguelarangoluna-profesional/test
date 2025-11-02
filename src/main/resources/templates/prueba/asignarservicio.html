@@ -1,0 +1,55 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Asignar servicio al equipo</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloplantillageneral_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosasignarservicio_css}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Asignar servicio</h1>
+                <nav>
+                    <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+                </nav>
+            </header>
+            
+            <section>
+                <form class="formularioasignarservicio" th:action="@{/guardarasignarservicioequipo}" th:object="${equipo}" method="post" >
+                    <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                    <br/>
+                    
+                    <label for="descripcion" class="form-label">Nombre del equipo: [[${equipo.descripcion}]]</label>
+                    <br/>
+                    <label for="descripcion" class="form-label">Modelo: [[${equipo.modelo}]]</label>
+                    <span th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}">Error descripcion</span>
+                    <br/>
+                    
+                    <select name="serviciodeservicio" class="form-select">
+                        <option>Seleccione el servicio</option>
+                        <option th:each="select : ${listaasignacion}"
+                                th:text="${select?.service?.tiposervicio}"
+                                th:value="${select?.service?.codigo}"></option>
+                    </select>
+                    <br/>
+                    <label for="fecha" class="form-label">Fecha de registro: </label>
+                    <input type="date" name="codigo" th:field="*{codigo}" class="form-control col-sm-4"/>
+                    <span th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}">Error fecha</span>
+                    <br/>
+                    <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </form>
+            </section>
+        </div>
+
+    </body>
+</html>

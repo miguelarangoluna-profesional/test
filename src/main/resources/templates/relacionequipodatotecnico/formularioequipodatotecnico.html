@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana registro equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Ventana relacion equipo-datotecnico</h1></div>
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <form th:action="@{/guardarequipodatotecnico}" th:object="${equipo_datostecnicos}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <br/>
+            <label for="codigo">Equipo </label>
+            <input type="number" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="fecha">Fecha:</label>
+            <input type="date" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <p>Seleccione Equipo </p>
+            <select name="seleccionequipo">
+                <option th:text="'Selecione el equipo'"></option>
+                <option th:each="selectequipo : ${listaequipo}"
+                        th:value="${selectequipo.codigo}" 
+                        th:text="${selectequipo.descripcion}">
+                </option>
+            </select>
+            <br/>
+            <label for="voltaje" class="form-label">Voltaje</label>
+            <input type="text" name="voltaje" th:field="*{datotecnico.voltaje}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('datotecnico.voltaje')}" th:errors="*{datotecnico.voltaje}">Error voltajes</span>
+            <br/>
+            <label for="corriente" class="form-label">Corriente: </label>
+            <input type="text" name="corriente" th:field="*{datotecnico.corriente}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('datotecnico.corriente')}" th:errors="*{datotecnico.corriente}">Error corriente</span>
+            <br/>
+            <label for="frecuencia" class="form-label">Frecuencia: </label>
+            <input type="text" name="frecuencia" th:field="*{datotecnico.frecuencia}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('datotecnico.frecuencia')}" th:errors="*{datotecnico.frecuencia}">Error frecuencia</span>
+            <br/>
+            <br/>
+            <br/>
+            
+            <input type="submit" name="guardar" value="Guardar"/>
+        </form>
+    </body>
+</html>

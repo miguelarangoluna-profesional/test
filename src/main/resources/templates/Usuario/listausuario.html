@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Lista de Usuarios</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <a th:href="@{/}" th:text="${'Ir al principal'}">Ir al index</a>
+        <div><h1>Lista de Usuario</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarusuario}" th:text="${'Agregar Usuario'}">Agregar</a>
+        <div th:if="${user != null and !user.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Nombre Usuario</th>
+                            <th>Clave rol</th>
+                            <th>Rol del usuario</th>
+                            <th>Acciones</th>
+                            </thead>
+                            <tr th:each="use : ${user}">
+                                <td th:text="${use.codigo}">Mostrar codigo</td>
+                                <td th:text="${use.username}">Mostrar descripcion</td>
+                                <td th:text="${use.password}">Mostrar modelo</td>
+                                <td th:text="${use.password}">Mostrar marca</td>
+                                <td><a th:href="@{/editarusuario/} + ${use.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/eliminarusuario(codigo=${use.codigo})}" th:text="Eliminar"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${user == null or user.empty}">
+            La lista de usuario está vacía
+        </div>
+    </body>
+</html>

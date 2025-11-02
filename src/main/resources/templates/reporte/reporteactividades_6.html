@@ -1,0 +1,49 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Reporte mantenimiento</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header class="d-grid justify-content-around align-content-center">
+                <div>
+                    <img src="../imagenes/manto.jpg" alt="mantenimientopreventivo"><h1>Reporte de actividades</h1>
+                </div>
+                <div>
+                    <a th:href="@{/}" th:text="${'Ir al menú principal'}"></a>
+                </div>
+            </header>
+            <section>
+                <form th:action="@{/guardareportemantenimiento}" method="post">
+                    <table class="table" >
+                        <thead>
+                            <th>Tarea</th>
+                            <th>Estado de tareas</th>
+                            <th>Dato prueba</th>
+                        </thead>
+                        <tr th:each="tarea, consecutivo : ${actividad}">
+                            <td th:text="${tarea.Tarea}">Nombre de la tarea</td>
+                            <td class="d-flex justify-content-around">
+                                <input type="radio" th:attr="name=${tarea.Tarea}" th:value="Realizado" th:text="${'Realizado'}"/>
+                                <input type="radio" th:attr="name=${tarea.Tarea}" th:value="No_realizado" th:text="${'No realizado'}"/>
+                                <input type="radio" th:attr="name=${tarea.Tarea}" th:value="No_aplica" th:text="${'No aplica'}"/>
+                            </td>
+                            <td> <input type="text" name="m"></td>
+                            <td>
+                                <input type="hidden" name="codigoMantenimiento" th:value="${codigomanto.codigo}">
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </form>
+            </section>
+        </div>
+    </body>
+</html>

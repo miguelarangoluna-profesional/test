@@ -1,0 +1,38 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Ventana registro equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/estilosequipos.css}"/>
+    </head>
+    <body>
+        <div><h1>Ventana cargar fecha</h1></div>
+
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <form class="formularioequipo" th:action="@{/guardarfechaprueba}" th:object="${registrofecha}" method="post" enctype="multipart/form-data" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="descripcion" class="form-label">Descripcion</label>
+            <input type="text" name="descripcion" th:field="*{descripcion}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error descripcion</span>
+            <br/>
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" name="nombre" th:field="*{nombre}" class="form-control col-sm-4"/>
+            <p th:text="*{nombre}">nombre</p>
+            <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error fecha</span>
+            <br/>
+            <label for="fecha" class="form-label">fecha</label>
+            <input type="date" name="fecha" th:field="*{fecha}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error fecha</span>
+            <br/>
+            <label for="ruta" class="form-label">Imagen del equipo</label><br/>
+            <input type="file" name="imagenequipo"><br/><br/>
+            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </form>
+
+
+
+    </body>
+</html>

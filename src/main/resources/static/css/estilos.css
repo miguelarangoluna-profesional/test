@@ -1,0 +1,51 @@
+body{
+    background: #f0f0f0;
+    color: green;
+}
+header{
+    background: #2196f3;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.contenedor-main{
+    margin-bottom: 20px;
+}
+main{
+    background: white;
+    color:antiquewhite;
+    padding: 20px 0;
+}
+aside{
+    background: #dee5e8;
+    padding: 60px;
+    color: blue;
+}
+.piepagina{
+    background: mediumaquamarine;
+}
+
+.widgets{
+    background: white;
+    color: wheat;
+    margin-bottom: 20px;
+}
+.widgets > div{
+    background: #2196f3;
+    color: #ffff;
+    margin-bottom: 20px;
+}
+footer{
+    padding: 20px;
+    background: black;
+}
+#prueba{
+    background: blue;
+}
+
+.sec{
+    background-color: #2196f3;
+}
+.caja{
+    height: 80px;
+    width: 90px;
+}

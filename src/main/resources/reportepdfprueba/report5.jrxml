@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 6.19.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report5" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="bc4baa25-2421-4067-94ed-254741960d88">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<queryString language="SQL">
+		<![CDATA[select  op.nombrepersona, re.tarea, re.fecha, op.cargo,re.estado from reporte re
+inner join mantenimientopreventivo mp on re.cod_reporte= mp.codigo
+inner join cronograma cr on cr.codigo = mp.cod_cronograma
+inner join equipo eq on eq.codigo = cr.cod_equipo
+inner join operario op on op.codigo= mp.cod_operario
+where re.cod_reporte = 4]]>
+	</queryString>
+	<field name="nombrepersona" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombrepersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombrepersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="operario"/>
+	</field>
+	<field name="tarea" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tarea"/>
+		<property name="com.jaspersoft.studio.field.label" value="tarea"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="fecha" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="cargo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="operario"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<group name="nombrepersona">
+		<groupExpression><![CDATA[$F{nombrepersona}]]></groupExpression>
+	</group>
+	<group name="tarea">
+		<groupExpression><![CDATA[$F{tarea}]]></groupExpression>
+	</group>
+	<group name="fecha">
+		<groupExpression><![CDATA[$F{fecha}]]></groupExpression>
+	</group>
+	<group name="cargo">
+		<groupExpression><![CDATA[$F{cargo}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="154" height="30" uuid="81d46a73-ad6b-4526-b1d4-4536d8270322"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CLINICA VICTORIA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="5f2983a5-5704-49e3-8619-543c19802357">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e2b2a269-d830-4313-8d01-33217b984ac2"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="0" width="190" height="20" uuid="a5d85c92-a5cc-4ee2-b2f8-1e2ce4d711f7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c3b7e28a-20f5-4c63-b64d-a9356fa81c20"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ACTIVIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="291" y="0" width="100" height="20" uuid="20f77013-f164-4a64-a552-9a9a1c778cd3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c6eb99d9-c258-4e26-b0ae-b26db81eb188"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="0" width="100" height="20" uuid="dfdb923f-15a0-4d36-a8c9-c1c4af391647">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="181b362a-ec95-4f04-a69f-6c3380df4f7e"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[CARGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="491" y="0" width="79" height="20" uuid="c9a0a242-eb0d-4419-9209-7ce50b17aa9f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1ff3dbad-db89-4da6-937b-25666877b252"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="41" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="b6757e5b-6144-4214-a18f-e6f3cb1098dc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e2b2a269-d830-4313-8d01-33217b984ac2"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombrepersona}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="190" height="20" uuid="6dcd833e-d29c-44fa-9dc6-8e0ee9d78dad">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c3b7e28a-20f5-4c63-b64d-a9356fa81c20"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{tarea}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="290" y="0" width="100" height="20" uuid="38d03284-6f85-43ce-ae7a-23e001cc06ca">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c6eb99d9-c258-4e26-b0ae-b26db81eb188"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="391" y="0" width="100" height="20" uuid="98dd59fc-a43e-4bb2-9e61-8a57842c36e1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="181b362a-ec95-4f04-a69f-6c3380df4f7e"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="491" y="0" width="79" height="20" uuid="e352422d-3a7a-449c-bc91-7f6068f2ce1d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1ff3dbad-db89-4da6-937b-25666877b252"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

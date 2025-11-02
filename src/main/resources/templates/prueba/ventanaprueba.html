@@ -1,0 +1,62 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>ventana prueba</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <div>ventana prueba</div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+        <a th:href="@{/logout}" th:text="${'Salida segura'}"></a>
+        <br/>
+        <div sec:authentication="name">
+            <h1>Usuario autenticado</h1>
+        </div><br/>
+        <div sec:authorize="isAuthenticated()">
+            <h1>El usuario registrado puede ver este mensaje</h1>
+        </div>
+        <hr/>
+        <span sec:authentication="name" th:text="${'Hola usuario autenticado '}">Usuario autenticado</span>
+        <hr/>
+        <p th:if="${#authentication != null}"
+           th:text="'El usuario tiene el rol: ' + ${#authentication.authorities[0]}">
+            No hay roles disponibles
+        </p>
+        <p th:if="${#authentication == null}">
+            Usuario no autenticado
+        </p>
+        <hr/>
+        <div sec:authorize="isAuthenticated()">
+            <p >Usuario autorizado</p>
+            <p th:text="'mensaje: '+${#authentication.authorities[0]}">El contenido es solo para el rol admin</p>
+        </div>
+        <hr/>
+        <div sec:authorize="hasRole('ROLE_admin')">
+            <p th:text="${'mensaje 1'}">El contenido es solo para el rol admin</p>
+
+        </div>
+        <h2>Otra prueba</h2>
+        <div sec:authorize="hasRole('ROLE_operativo')">
+            <p>El contenido es solo para el rol operativo</p>
+        </div>
+        <hr/>
+        <p>el usuario registrado es: </p>
+        <hr/>
+        <th:block th:if="${'a'=='a'}">
+            <p>Resultado en cierto</p>
+        </th:block>
+        <th:block th:unless="${'b'=='a'}">
+            <p>No es cierto</p>
+        </th:block>
+
+        <p th:text="${'Arango'=='Arango'}? 'Verdadero':'Falso'">resultado</p>
+
+        <div><!--Estado th:if y th:unles-->
+            <p th:if="${'a' == 'a'}">Parrafo</p>
+            <a th:unless="${'b' == 'a'}" th:href="@{http://www.google.com}" th:text="${'Ir a google'}"></a>
+        </div>
+
+    </body>
+</html>

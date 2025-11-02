@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Ventana registrar usuario</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <div><h1>Registrar usuario</h1></div>
+        <form th:action="@{/guardarusuario}" th:object="${usuario}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="username" class="form-label">Nombre usuario</label>
+            <input type="text" name="username" th:field="*{username}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Error descripcion</span>
+            <br/>
+            <label for="password" class="form-label">Clave usuario</label>
+            <input type="text" name="password" th:field="*{password}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error marca</span>
+            <br/>
+            <br/>
+            <input type="submit" name="guardar" value="Guardar"/>
+        </form>
+    </body>
+</html>

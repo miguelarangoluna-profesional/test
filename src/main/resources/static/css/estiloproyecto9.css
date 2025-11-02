@@ -1,0 +1,95 @@
+body {
+    height: 100px;
+    width: 900px;
+    margin: 0 auto;
+}
+
+.foto{
+    justify-content: center;
+    border: solid;
+    width: 300px;
+    height: 200px;
+    align-items: center;
+    display: flex;
+    background-size: cover;
+}
+.caja1{
+    border: solid;
+
+}
+.filatexto{
+    font-size: 8px;
+    border: solid;
+    display:grid;
+}
+
+.tablacaja1{
+    font-size: 12px;
+    border: solid;
+}
+
+.tablacaja2{
+    border: solid;
+    font-size: 9px;
+}
+
+.eventos {
+    text-align: center;
+    color: brown;
+    width: 900px;
+    height: 180px;
+    padding: 100px;
+    border: solid;
+    justify-content: center;
+}
+
+.logoempresa {
+    background-image: url('/imagenes/contabilidad.jpeg');
+    width: 150px;
+    height: 105px;
+    float: right;
+}
+
+h1 {
+    text-align: center;
+}
+
+.parrafo {
+    float: right;
+}
+
+.cuerpo {
+    background: blanchedalmond;
+    font-size: 12px;
+    height: 200px;
+}
+
+.seccion1 {
+    background: greenyellow;
+    width: 900px;
+    height: 100px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.encabezado {
+    margin: 0 auto;
+    border: solid;
+    background: greenyellow;
+}
+
+.piepagina {
+    padding: 7px;
+    margin: 0.5px;
+    background: black;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    border: solid red;
+}
+
+.botonyformulario {
+    width: 1500px;
+    height: 550px;
+    padding: 33px;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <!--
+    <head th:replace="layout/plantillageneral::head_plantilla">
+    -->
+    <head>
+    <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+    <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+    <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+    <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+    <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+    <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+    <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+    <th:block th:include="layout/fragmentos:: estiloservicios_css"></th:block>
+    <title>Lista Servicio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="container">
+        <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+        <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+        <div class="row">
+            <aside th:include="layout/plantillageneral:: barralateralleft" class="col-4"></aside>
+            <div class="col-8">
+                <div class="titulo">
+                    <h1>Lista servicio</h1>
+                </div>
+                <div class="navegacionservicios">
+                    <a th:href="@{/}" th:text="${'Ir al principal'}">Pricipal</a>
+                    <a th:href="@{/agregarservicio}">Agregar servicio<svg xmlns="http://www.w3.org/2000/svg" style="margin-left: 8px;" width="16" height="16" fill="currentColor" class="bi bi-patch-plus" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 5.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V10a.5.5 0 0 1-1 0V8.5H6a.5.5 0 0 1 0-1h1.5V6a.5.5 0 0 1 .5-.5"/>
+                        <path d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z"/>
+                        </svg></a>
+                </div>
+                <div class="tabla">
+                    <div th:if="${servicio != null and !servicio.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <thead class="table-dark">
+                                        <th>Código</th>
+                                        <th>Descripcion</th>
+                                        <th sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')">Estados</th>
+                                        </thead>
+                                        <tr th:each="se,item : ${servicio}">
+                                            <td th:text="${item.count}">Mostrar codigo</td>
+                                            <td th:text="${se.tiposervicio}">Mostrar anogarantia</td>
+                                            <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')"><a th:href="@{/editarservicio/} + ${se.codigo}" th:text="Editar"/>
+                                                <a th:href="@{/eliminarservicio(codigo=${se.codigo})}" th:text="Eliminar"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="validacion">
+                    <div th:if="${servicio == null or servicio.empty}">
+                        La lista de servicio está vacía
+                    </div>        
+                </div>    
+            </div>
+        </div>
+
+
+
+        <footer th:fragment="piepagina" class="row text-center form-group">
+            <p>miguelarango3777@hotmail.com</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

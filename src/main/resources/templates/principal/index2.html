@@ -1,0 +1,33 @@
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head th:insert="~{layout/plantillageneral::head_plantilla}">
+        <title>Ventana principal</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div class="container">
+            
+            <p>hola</p>
+            <a th:href="@{/validacionsec}" th:text="${'Ventana pruebas'}"></a>
+            <div>
+                <p th:if="${#authentication != null}"
+                   th:text="'El usuario tiene el rol: ' + ${#authentication.authorities[0]}">
+                    No hay roles disponibles
+                </p>
+                <p th:if="${#authentication == null}">
+                    Usuario no autenticado
+                </p>
+            </div>
+            <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+            <nav th:insert="~{layout/plantillageneral:: navegacionplantillageneral}"></nav>
+            <main th:insert="~{layout/plantillageneral:: mainplantillageneral}">
+                <aside th:insert="~{layout/plantillageneral:: barralateralleft}"></aside>
+                <section th:insert="~{layout/plantiallageneral:: contenidoplantillageneral}"></section>
+            </main>
+            <footer th:insert="~{layout/plantillageneral::piepagina}"></footer>
+        </div>
+    </body>
+</html>

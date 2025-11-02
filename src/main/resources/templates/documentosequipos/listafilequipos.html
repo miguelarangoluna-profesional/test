@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista de pruebas</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link th:href="@{/css/formularjo.css}"/>
+    </head>
+    <body>
+        <div><h1>Lista de archivos</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregararchivo}" th:text="${'Agregar archivo'}">Agregar</a>
+        <div th:if="${listafile != null and !listafile.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Nombre del equipo</th>
+                            <th>Ubicacion archivo</th>
+                            <th>Serial equipo</th>
+                            <th>Acciones</th>
+                            </thead>
+                            <tr th:each="lista : ${listafile}">
+                                <td th:text="${lista.codigo}">Mostrar codigo</td>
+                                <td th:text="${lista.namefile}">Mostrar descripcion</td>
+                                <td th:text="${lista.rutafile}">Mostrar modelo</td>
+                                <td th:text="${lista.listaequipo.descripcion}">Serial equipo</td>
+                                <td><a th:href="@{/editararchivo/}+${lista.codigo}" th:text="${'Editar'}"></a>
+                                    <a th:href="@{/eliminararchivo(codigo=${lista.codigo})}" th:text="${'Eliminar'}"></a>
+                                    <a th:href="@{/verarchivo(codigo=${lista.codigo})}">Ver archivo</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${listafile == null or listafile.empty}">
+            La lista de archivos está vacía
+        </div>
+    </body>
+</html>

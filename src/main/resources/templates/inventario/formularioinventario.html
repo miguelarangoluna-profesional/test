@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+    <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilogarantia" ></th:block>
+    <title>Ventana registro inventario</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+        <div class="row">
+            <div><h1>Ventana registro inventario</h1></div>
+            <a th:href="@{/}">Ir al principal</a><br/>
+            <form th:action="@{/guardarinventario}" th:object="${inventario}" method="post" >
+                <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                <br/>
+                <label for="fecharegistro" class="form-label">Fecha de registro</label>
+                <input type="date" name="fecharegistro" th:field="*{fecharegistro}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">Error descripcion</span>
+                <br/>
+                <br/>
+                <select name="descripcionequipo">
+                    <option th:text="'Selecione el equipo'"></option>
+                    <option th:each="li : ${lis}" 
+                            th:value="${li.codigo}" 
+                            th:text="${li.marca}">
+                    </option>
+                </select>
+                <br/>
+                <input type="submit" name="guardar" value="Guardar"/>
+            </form>
+        </div>  
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,17 @@
+.formularioserivioperiodo{
+    width: 70%;
+    height: 40%;
+    border: solid;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.enlacesnavegar{
+    background: yellow;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 12px;
+    padding: 2px;
+}
+
+

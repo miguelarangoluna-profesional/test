@@ -1,0 +1,9 @@
+section{
+    height: 300px;
+    margin: 0 auto;
+}
+
+.tablaequipos{
+    display: flex;
+    justify-content: center;
+}

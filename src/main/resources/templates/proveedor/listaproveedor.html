@@ -1,0 +1,72 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilogarantia" ></th:block>
+        <th:block th:include="layout/fragmentos:: estiloscaracteristicasfisicas_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosproveedores_css"></th:block>
+        <title>Ventana proveedor</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+            <div class="row">
+                <aside th:include="layout/plantillageneral:: barralateralleft" class="col-3"></aside>
+                <div class="col-9">
+                    <div><h1>Lista de proveedores</h1></div>
+                    <nav class="navegacionproveedores">
+                        <a th:href="@{/}">Ir al principal</a>
+                        <a th:href="@{/agregarproveedor}" th:text="${'Agregar proveedor'}">Agregar proveedor</a>
+                    </nav>
+                    <section>
+                        <div th:if="${proveedor != null and !proveedor.empty}">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col">
+                                        <table border="1" class="table">
+                                            <thead class="table-dark">
+                                                <th>Codigo</th>
+                                                <th>Nit</th>
+                                                <th>Digito verificacion</th>
+                                                <th>Telefono</th>
+                                                <th>Correo</th>
+                                                <th>Direccion</th>
+                                                <th>Razon social</th>
+                                                <th>Acciones</th>
+                                            </thead>
+                                            <tr th:each="prov : ${proveedor}">
+                                                <td th:text="${prov.codigo}">Mostrar codigo</td>
+                                                <td th:text="${prov.nit}">Mostrar descripcion</td>
+                                                <td th:text="${prov.digitoverificacion}">Mostrar modelo</td>
+                                                <td th:text="${prov.telefono}">Mostrar marca</td>
+                                                <td th:text="${prov.correo}">Mostrar fecha</td>
+                                                <td th:text="${prov.direccion}">Mostrar fecha</td>
+                                                <td th:text="${prov.razonsocial}">Mostrar fecha</td>
+                                                <td><a th:href="@{/editarproveedor/} + ${prov.codigo}" th:text="Editar"/>
+                                                    <a th:href="@{/eliminarproveedor(codigo=${prov.codigo})}" th:text="Eliminar"/></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                        <div th:if="${proveedor == null or proveedor.empty}">
+                            La lista de proveedores está vacía
+                        </div>   
+                    </section>
+                </div>
+            </div>
+            <footer th:replace="layout/plantillageneral:: piepagina"></footer>
+        </div>
+    </body>
+</html>

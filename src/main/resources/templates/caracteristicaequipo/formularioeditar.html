@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana caracteristicas fisicas equipo</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Ventana caracteristicas fisicas equipo</h1></div>
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <form th:action="@{/guardarcaracteristicasfisicasequiposoloeditar}" th:object="${caracteristicasfisicas}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="ancho" class="form-label">Ancho</label>
+            <input type="text" name="ancho" th:field="*{ancho}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('ancho')}" th:errors="*{ancho}">Error ancho</span>
+            <br/>
+            <label for="largo" class="form-label">Largo </label>
+            <input type="text" name="largo" th:field="*{largo}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('largo')}" th:errors="*{largo}">Error largo</span>
+            <br/>
+            <label for="fondo" class="form-label">Fondo </label>
+            <input type="text" name="fondo" th:field="*{fondo}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('fondo')}" th:errors="*{fondo}">Error fondo</span>
+            <br/>
+            <br/>
+            <input type="submit" name="guardar" value="Guardar"/>
+        </form>
+    </body>
+</html>

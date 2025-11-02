@@ -1,0 +1,66 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Lista notificaciones</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+        <div th:if="${lista != null and !lista.empty}">
+            <div class="col">
+                <table style="font-size: 8px" border="1" class="table">
+                    <caption>lista de notificaciones</caption>
+                    <thead class="table-dark">
+                        <th>Consecutivo</th>
+                        <th>Equipo</th>
+                        <th>Codigo Equipo</th>
+                        <th>Tipo de servicio</th>
+                        <th>Mes</th>
+                        <th>Periodo</th>
+                        <th>Recordatorio</th>
+                        <th>Estado</th>
+                        <th>Notificación</th>
+                        <th>Acciones</th>
+                    </thead>
+                    <tr th:each="list, contador : ${lista}">
+                        <td th:text="${contador.count}">codigoequipo</td>
+                        <td th:text="${list.Equipo}">nombreequipo</td>
+                        <td th:text="${list.CodigoEquipo}">Codigoequipo</td>
+                        <td th:text="${list.Tiposervicio}">tiposervicio</td>
+                        <td th:text="${list.Mes}">mes</td>
+                        <td th:text="${list.Periodicidad}">periodicidad</td>
+                        <td th:text="${list.Recordarme}">recordatorio</td>
+                        <td th:text="${list.Estado}">estado</td>
+                        <!-- <th:block th:if="${list != null && list.mensaje=='activo'}"> -->
+                        <th:block th:if="${list != null}">
+                            <!-- Valida si estado es valido para hacer el mantenimiento-->
+                            <td th:if="${list.mensaje=='No hay nada'}">
+                                <span th:text="${list.Periodicidad}+'otra'"></span>
+                                <a th:href="@{/listamantenimientopreventivo}" th:text="${'ventana mantenimiento'}"></a>
+                                <br/>
+                                <a th:href="@{/generareportenotificador/}+${list.CodigoEquipo}" th:text="${'El codigo del equipo es: '+list.CodigoEquipo}"></a>
+                            </td>
+                             <!-- Si estado no es valido para hacer el mantenimiento-->
+                            <td th:if="${list.mensaje=='No hay nada1'}">
+                                <span th:text="${list.Periodicidad}+' esta'"></span>
+                            </td>
+                        </th:block>
+                        <td>
+                            <a th:href="@{/editarnotificacion/{}} + ${contador.count}" th:text="${'Editar'}"/>
+                            <a th:href="@{/eliminarnotificacion(periodo=${list.Periodicidad})}"
+                               th:text="${'Eliminar'}"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <br/>
+        <h3>Estas son prueba desde el controladornotificador</h3>
+        <h4 th:utext="#{practica.mensaje(${name},${mail})}"></h4>
+        <div th:if="${lista == null or lista.empty}">
+            La lista de equipos está vacía
+        </div>
+    </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Lista periodicidad</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Lista de periodicidad</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarperiodicidad}" th:text="${'Agregar periodicidad'}">Agregar</a>
+        
+        <div th:if="${periodicidad != null and !periodicidad.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Listar caracteristicas</th>
+                            <th>Descripcion</th>
+                            <th>Fecha</th>
+                            </thead>
+                            <tr th:each="equi : ${periodicidad}">
+                                <td th:text="${equi.codigo}">Mostrar codigo</td>
+                                <td>Mostrar codigo</td>
+                                <td th:text="${equi.descripcionperiodicidad}">Mostrar descripcion</td>
+                                <td th:text="${equi.fecharegistro}">Mostrar modelo</td>
+                                <td><a th:href="@{/editarequipo/} + ${equi.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/eliminarequipos(codigo=${equi.codigo})}" th:text="Eliminar"/></td>
+                                <td><a th:href="@{/pruebaperiodicidad/} + ${equi.codigo}" th:text="${'Registrar datos tecnicos'}"></a></td>
+                                <td><a th:href="@{/buscarmensaje(mensaje=${'hola'})}" th:text="${'Enviando parametros'}"></a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${periodicidad == null or periodicidad.empty}">
+            La lista de periodicidad está vacía
+        </div>
+        
+        
+        
+        
+    </body>
+</html>

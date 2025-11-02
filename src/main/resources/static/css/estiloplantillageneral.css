@@ -1,0 +1,51 @@
+.container> nav{
+    margin-bottom: 12px;
+}
+
+main{
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+
+.lateraleft{
+    width: 270px;
+    display: grid;
+    justify-content: space-around
+}
+
+.barrainterna >a:hover{
+    background: blue;
+    color:wheat;
+}
+
+.card{
+    background: gold;
+    width: 300px;
+}
+
+.imagenplantilla{
+    width: 100px;
+    height: 100px;
+    display: grid;
+    margin: 0 auto;
+    border:solid;
+    justify-content: center;
+    align-content: center;
+}
+
+.tarjetas{
+    font-size: 12px;
+    display:grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    overflow: auto;
+    gap:4px;
+    justify-content: space-around;
+}
+
+.tarjetas .card{
+    padding: 52px;
+    margin: 2px;
+}

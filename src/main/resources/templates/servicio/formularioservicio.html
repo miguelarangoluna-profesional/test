@@ -1,0 +1,45 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999.xhtml">
+
+    <head>
+        <title>formulario servicio1</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosequipos_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estiloservicios_css"></th:block>
+    </head>
+
+    <body>
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <div class="enlaces" style="margin-bottom: 12px;">
+                <a class="en" th:href="@{/}">Home<svg style="margin: 0 0 0 5px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+                        <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
+                    </svg></a>
+            </div>
+            <div class="row">
+                <div class="informacion">
+                    <h1>Información</h1>
+                    <p>En esta formulario deberá registrar todos
+                        los servicios como tiene en su negicio.</p>
+                </div>
+                <form class="formularioservicio" th:action="@{/guardarservicio}" th:object="${servicio}" method="post">
+                    <input type="hidden" name="codigo" th:field="*{codigo}" />
+                    <p><label for="anogarantia" class="form-label">Agregar servicio</label></p>
+                    <p><input type="text" name="tiposervicio" th:field="*{tiposervicio}" class="form-control col-sm-4"
+                              placeholder="Registre servicio" />
+                    </p>
+                    <p><span th:if="${#fields.hasErrors('tiposervicio')}" th:errors="*{tiposervicio}">Error servicio</span>
+                    </p>
+                    <p><input type="submit" name="guardar" value="Guardar" /></p>
+                </form>
+                
+            </div>
+        </div>
+    </body>
+
+</html>

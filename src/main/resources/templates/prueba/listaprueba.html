@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista de pruebas</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Lista de puebas</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarequipo}" th:text="${'Agregar equipo'}">Agregar</a>
+        <div th:if="${listaprueba != null and !listaprueba.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Salario</th>
+                            <th>Agregar datos tecnicos</th>
+                            <th>Lista prueba</th>
+                            <th>Parametros 1</th>
+                            <th>Parametros 2</th>
+                            <th>Parametros 3</th>
+                            </thead>
+                            <tr th:each="lista : ${listaprueba}">
+                                <td th:text="${lista.codigo}">Mostrar codigo</td>
+                                <td th:text="${lista.nombre}">Mostrar descripcion</td>
+                                <td th:text="${lista.apellido}">Mostrar modelo</td>
+                                <td th:text="${lista.salario}">Mostrar marca</td>
+                                <td><a th:href="@{/editarprueba/} + ${lista.nombre}" th:text="Editar"/>
+                                    <a th:href="@{/usuario/} + ${lista.salario}" th:text="Prueba"></a></td>
+                                <td><a th:href="@{/pruebauno(mensaje=${'mensaje desde el href'})}" th:text="${'Enviando parametros'}"></a></td>
+                                <td><a th:href="@{/pruebados(mensajeuno=${'mensaje mensaje uno uno'})}" th:text="${'Enviando parametros 1'}"></a></td>
+                                <td><a th:href="@{/pruebatres(mensajedos=${'mensaje mensaje dos dos'},nombre=${lista.nombre},apellido=${lista.apellido})}" th:text="${'Enviando parametros 2'}"></a></td>
+                                <td><a th:href="@{/pruebacuatro/}+${lista.nombre}+${lista.apellido}" th:text="${'Enviando parametros 2'}"></a></td>
+                                <!-- <td><a th:href="@{/pruebacuatro(mensajetres=${'mensaje mensaje tres tres'},nombre=${lista.nombre},apellido=${lista.apellido})}" th:text="${'Enviando parametros 2'}"></a></td> -->
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${listaprueba == null or listaprueba.empty}">
+            La lista de equipos está vacía
+        </div>
+    </body>
+</html>

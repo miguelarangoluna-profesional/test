@@ -1,0 +1,74 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Relacion cronograma sistema</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloplantillageneral_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilocronogramamanto_css}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="row">
+                <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+                <h1>Lista de cronograma sistemas</h1>
+                <div class="row">
+                    <nav>
+                        <a th:href="@{/}" th:text="${'Ventana principal'}"></a>
+                        <a th:href="@{/agregarsistemaacronograma}" th:text="${'Agregar sistemas al cronograma'}">Agregar</a>
+                    </nav>
+                </div>
+                <div class="row">
+                    <div th:if="${listacronosistema != null and !listacronosistema.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <thead class="table-dark">
+                                            <th>Codigo</th>
+                                            <th>Equipo</th>
+                                            <th>Sistema</th>
+                                            <th>Actividad</th>
+                                            <th>Acciones</th>
+                                        </thead>
+
+                                        <tr th:each="listcronosis : ${listacronosistema}">
+                                            <td th:text="${listcronosis.codigo}">Mostrar codigo</td>
+                                            <!--<td th:text="${listcronosis.cronogra.equip.descripcion}">Mostrar equipo</td> -->
+                                            <td th:text="${listcronosis?.cronogra?.equip?.descripcion}">Mostrar equipo</td>
+                                            <td th:text="${listcronosis?.sisteema?.descripcion}">Mostrar descripcion</td>
+                                            <!-- Iterar sobre la lista de actividades -->
+                                            <td>
+                                                <ul>
+                                                    <li th:each="actividad : ${listcronosis?.sisteema?.listasistema}">
+                                                        <span th:text="${actividad?.descripcionactividad}">Mostrar actividad</span>
+                                                    </li>
+                                                </ul>
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-primary" th:href="@{/editar_rcs/} + ${listcronosis.codigo}" th:text="Editar"></a>
+                                                <a class="btn btn-secondary" th:href="@{/eliminar_rcs(codigo=${listcronosis.codigo})}" th:text="Eliminar"></a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div th:if="${listacronosistema == null or listacronosistema.empty}">
+                        La lista de la relación cronograma sistema está vacía
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </body>
+</html>

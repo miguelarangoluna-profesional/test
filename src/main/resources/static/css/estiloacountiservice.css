@@ -1,0 +1,71 @@
+body {
+    margin: 22px;
+    border: solid 1px;
+    background: #000000;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #434343, #000000);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #434343, #000000); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+.general{
+    background: rgb(168, 194, 168);
+    border-radius: 5px;
+}
+.texto_justificado{
+    text-align: justify;
+}
+h1{
+    text-align: center;
+    color: white;
+}
+.foto{
+    width: 800px;
+    height: 600px;
+}
+.docu{
+    width: 400px;
+}
+.formulario{
+    border: solid 1px;
+    margin: 4px;
+    padding: 3px;
+    border-radius: 12px;
+}
+.controlagenda .posicion .botonbuscar{
+    margin: 4px;
+    background: rgb(165, 165, 229);
+    border-radius: 10px ;
+}
+.controlagenda .posicion  .botonlistar{
+    background: rgb(36, 153, 83);
+    margin: 4px;
+    border-radius: 12px;
+}
+.controlagenda .posicion  .botonregistrar{
+    background: rgb(153, 36, 59);
+    margin: 4px;
+    border-radius: 12px;
+}
+.datos{
+    padding: 4px;
+}
+.fechapro{
+    width: 100px;
+}
+.textoservicio option{
+    width: 200px;
+}
+
+.posicion{
+    width: 300px;
+}
+
+.service{
+    width: 350px;
+}
+.placa{
+    width: 50px;
+}
+.formulario{
+    width: 600px;
+    border-radius: 12px;
+}

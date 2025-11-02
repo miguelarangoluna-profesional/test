@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana de errores</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+    </head>
+    <body>
+        <h1>Algo salio mal, vuelve a intentarlo!!!</h1>
+        <p>Por favor, intenta mas tarde o contacta con el administrador.</p>
+        <br/>
+        <p th:text="${errormensaje}"></p>
+        <p th:if="${details}" th:text="'Detalle del error: '+${details}"></p>
+    </body>
+</html>

@@ -1,0 +1,231 @@
+html, body, h1, h2{
+    padding:0;
+    margin:0;
+    font-size: 100%;
+    font-weight: normal;
+}
+
+body{
+    background: yellowgreen;
+    width: 80%;
+    max-width: 1000px;
+    height: 70%;
+    max-height: 800px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.pagina{
+    background: rgb(99, 99, 104);
+    display: grid;
+    border: solid 3px;
+    border-radius: 15px;
+    gap: 10px;
+}
+
+.titulo{
+    border: solid;
+    display: grid;
+    /*justify-content: center;*/
+    align-content: space-around;
+    border-radius: 15px;
+}
+
+.principal{
+    border: red solid;
+    display: grid;
+    grid-template-columns: 180px 4fr;
+    gap:12px;
+    padding: 7px;
+}
+
+.navegacion{
+    border: maroon solid;
+    padding: 2px;
+    /*
+    display: flex;
+    */
+    flex-direction: column;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+
+}
+
+.navegacion .enlace_a :hover{
+    padding: 8px;
+    background: green;
+    border-radius: 12px;
+}
+
+.principal .barralateral h2{
+    font-size: 30px;
+    border-bottom: 12px solid red;
+}
+.enlace_a{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    border: solid red;
+    text-decoration: none;
+    padding: 2px;
+}
+
+.enlace_a a{
+    text-decoration: none;
+    font-size: 24px;
+    font-family: 'Times New Roman', Times, serif;
+    border: solid blue;
+    align-items: center;
+    padding: 4px;
+    justify-content: center;
+}
+
+.enlace_ul{
+    border: solid blue;
+}
+
+.enlace_ul a{
+    border: solid gold;
+}
+
+ul{
+    display: grid;
+    border: solid magenta;
+    color: black;
+}
+
+li{
+    border: solid green;
+    list-style: none;
+    display: flex;
+}
+
+.enlace ul li a{
+    border:solid blue;
+    font-size: 24px;
+    text-decoration: none;
+    
+}
+
+.barralateral{
+    border: solid;
+}
+
+.secion{
+    border: solid;
+}
+
+.piepagina{
+    border: yellowgreen solid;
+    font-size: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    justify-content: center;
+    align-content: center;
+    border-radius: 15px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: baseline;
+
+}
+.piepagina p{
+    align-content: center;
+    color: beige;
+}
+
+.principal .barralateral p{
+    color: yellow;
+}
+
+img{
+    width: 100px;
+    height: 100px;
+}
+
+.principal .secion .cardinterno{
+    margin: 7px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr  1fr;
+    gap: 18px;
+    border: solid red;
+}
+
+.card1 p{
+    margin: 2px;
+    border: solid;
+    padding: 1px;
+    text-align: justify;
+}
+
+.card2 p{
+    margin: 2px;
+    border: solid;
+    padding: 1px;
+    text-align: justify;
+}
+
+.card3 p{
+    margin: 2px;
+    border: solid;
+    padding: 1px;
+    text-align: justify;
+}
+
+.card4 p{
+    margin: 2px;
+    border: solid;
+    padding: 1px;
+    text-align: justify;
+}
+
+.cardinterno {
+    background: yellow;
+    padding: 12px;
+
+}
+
+
+
+.pagina .titulo{
+    padding: 12px;
+    text-align: center;
+    align-content: center;
+    display: grid;
+    gap: 27px;
+    grid-template-columns: 3fr 1fr;
+    border: solid blue;
+}
+
+.titulo .imagenlogo{
+    border: solid red;
+    background: black;
+    opacity: 1px;
+}
+
+.titulo .titulo1 {
+    background-image: url(../imagenes/cronogramamanto.png);
+    align-items: center;
+    align-content: center;
+    border: solid brown;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.titulo1 h1{
+    color: black;
+    font-size: 44px;
+}
+
+.principal .barralateral nav ul{
+    border: solid 1px;
+    display: grid;
+}
+
+.principal .barralateral ul li a:hover{
+    color: yellow;
+    text-decoration: none;
+    font-size: 24px;
+}

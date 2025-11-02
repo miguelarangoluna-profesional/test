@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 6.19.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="cd4f5ad9-4e4b-4149-9412-60d7ce97aa7b">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="gmao"/>
+	<parameter name="descripcionserviciorealizado" class="java.lang.String"/>
+	<parameter name="fallareportada" class="java.lang.String"/>
+	<parameter name="descripcionactividad" class="java.lang.String"/>
+	<parameter name="observacionserviciorealizado" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select DISTINCT 
+re.tarea,re.estado,re.fechareporte,re.fecha,
+eq.descripcion,eq.marca,eq.modelo,eq.serie,eq.inventario,
+op.nombrepersona,op.cargo,
+se.tiposervicio,
+per.periodofrecuencia,
+ubi.descripcion,
+cr.fecharegistro from equipo eq 
+inner join servicio se on se.codigo = eq.cod_servicio
+inner join asignacion asig on asig.cod_servicio = se.codigo
+inner join ubicacion ubi on ubi.codigo = asig.cod_ubicacion
+inner join periodicidad per on per.codigo = asig.cod_periodo
+inner join cronograma cr on cr.cod_equipo = eq.codigo
+inner join relacioncronosist rcs on rcs.cod_cronograma = cr.codigo
+inner join sistema si on si.codigo = rcs.cod_sistema
+inner join actividad act on act.cod_sistema = si.codigo
+inner join mantenimientopreventivo ma on ma.cod_cronograma = cr.codigo
+inner join reporte re on re.cod_reporte = ma.codigo
+inner join operario op on op.codigo = ma.cod_operario
+where re.fechareporte='2025 MARCH 19 20 26' and re.cod_reporte=19]]>
+	</queryString>
+	<field name="tarea" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tarea"/>
+		<property name="com.jaspersoft.studio.field.label" value="tarea"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="fechareporte" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fechareporte"/>
+		<property name="com.jaspersoft.studio.field.label" value="fechareporte"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="fecha" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reporte"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="equipo"/>
+	</field>
+	<field name="marca" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="marca"/>
+		<property name="com.jaspersoft.studio.field.label" value="marca"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="equipo"/>
+	</field>
+	<field name="modelo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="modelo"/>
+		<property name="com.jaspersoft.studio.field.label" value="modelo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="equipo"/>
+	</field>
+	<field name="serie" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="serie"/>
+		<property name="com.jaspersoft.studio.field.label" value="serie"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="equipo"/>
+	</field>
+	<field name="inventario" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="inventario"/>
+		<property name="com.jaspersoft.studio.field.label" value="inventario"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="equipo"/>
+	</field>
+	<field name="nombrepersona" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombrepersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombrepersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="operario"/>
+	</field>
+	<field name="cargo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="operario"/>
+	</field>
+	<field name="tiposervicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tiposervicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="tiposervicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="servicio"/>
+	</field>
+	<field name="periodofrecuencia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="periodofrecuencia"/>
+		<property name="com.jaspersoft.studio.field.label" value="periodofrecuencia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="periodicidad"/>
+	</field>
+	<field name="COLUMN_14" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ubicacion"/>
+	</field>
+	<field name="fecharegistro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecharegistro"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecharegistro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma"/>
+	</field>
+	<group name="tarea">
+		<groupExpression><![CDATA[$F{tarea}]]></groupExpression>
+	</group>
+	<group name="estado">
+		<groupExpression><![CDATA[$F{estado}]]></groupExpression>
+	</group>
+	<group name="fechareporte">
+		<groupExpression><![CDATA[$F{fechareporte}]]></groupExpression>
+	</group>
+	<group name="descripcion">
+		<groupExpression><![CDATA[$F{descripcion}]]></groupExpression>
+	</group>
+	<group name="nombrepersona">
+		<groupExpression><![CDATA[$F{nombrepersona}]]></groupExpression>
+	</group>
+	<group name="cargo">
+		<groupExpression><![CDATA[$F{cargo}]]></groupExpression>
+	</group>
+	<group name="tiposervicio">
+		<groupExpression><![CDATA[$F{tiposervicio}]]></groupExpression>
+	</group>
+	<group name="fecharegistro">
+		<groupExpression><![CDATA[$F{fecharegistro}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="77" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="1" width="80" height="68" uuid="f9920eed-ab6b-4acd-809c-37bb92fd65bb"/>
+				<imageExpression><![CDATA["/Users/miguelarcadioarangoluna/Desktop/Logoclinicavictoria.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="80" y="0" width="379" height="39" uuid="d1cba86b-4d10-4bcc-b0af-69e84c34daa6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="33" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CLINICA VICTORIA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="468" y="3" width="100" height="27" uuid="f4119608-fdf8-43c0-b491-3b8f746d0a1e"/>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Registro mantenimiento preventivo equipos medicos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="468" y="33" width="100" height="19" uuid="f44306b4-1137-465e-bd36-2b27a57abc54"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Versión 1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="468" y="52" width="100" height="19" uuid="301cf854-aa0a-423b-8b9c-d53b1d88085a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<text><![CDATA[Año: 12-Dic-2024]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="48" width="388" height="21" uuid="002c7309-d453-452f-9203-fe2f173ca699"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE MANTENIMIENO DE EQUIPOS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="145" splitType="Stretch">
+			<staticText>
+				<reportElement x="185" y="10" width="80" height="16" uuid="7e725490-5ac0-44bc-984c-d34c3a848db8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESPONSABLE:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="10" width="80" height="16" uuid="0b4fe7be-dfd5-4f70-a397-9a0322147eee"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[SERVICIO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="51" width="50" height="16" uuid="9373f6df-8f15-4f28-9ef8-bc36f9b841e7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[EQUIPO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="10" width="50" height="16" uuid="ba1d89ca-5cf2-455b-9686-e51798d1ec5c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[CARGO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="71" width="69" height="16" uuid="a9e4fc1a-7d1d-47f6-8f45-cf8a7febdb04"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[INVENTARIO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="51" y="51" width="100" height="16" uuid="e3fa818b-210d-4d52-b518-086576a2bfbf">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c18b871f-b358-4ba0-b093-da327b447234"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="10" width="100" height="16" uuid="71f3f906-fcc5-45a1-8862-e70a30133808">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="18b0d0bc-f929-4f57-972c-c1c4524868b3"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{tiposervicio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="28" width="568" height="20" uuid="95f46cb4-7ea3-4aff-a773-2cd7a8409621"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN DEL EQUIPO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="267" y="10" width="122" height="16" uuid="0b43d199-63b3-4e8d-b0a8-c6a693aeb843">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4712efa0-5b89-4802-864a-9942c1753c6e"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombrepersona}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="451" y="10" width="100" height="16" uuid="0ecdcc9a-1132-4274-9ad7-cc5b737e5dbc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="403aeca2-a13c-4ba9-a65d-676d8672d56e"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="160" y="51" width="50" height="16" uuid="34546cdb-22a4-4378-ab4a-95cc2544d89b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[MARCA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="210" y="51" width="70" height="16" uuid="3185251b-107e-458e-8f34-0f4dfedc3595"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{marca}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="290" y="51" width="50" height="16" uuid="299f8e72-9eda-49ce-aa3c-648c2700b4d9"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[MODELO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="340" y="51" width="70" height="16" uuid="d05da3e5-41e4-4ee0-968f-bb5f0458d6e1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{modelo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="51" width="38" height="16" uuid="aa081da5-6bfd-4627-8e1b-7962980d52c7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[SERIE:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="461" y="51" width="100" height="16" uuid="8cdf9989-2583-4d6a-be56-69533359ebeb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{serie}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="70" y="71" width="100" height="16" uuid="31a58626-7918-4201-a509-a2038081128e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{inventario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="71" width="100" height="16" uuid="6443d7b8-e4e5-4c72-b6d0-243715e7ada0">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e09b5b56-e996-43a3-af3f-be8f960d8409"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{COLUMN_14}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="180" y="71" width="69" height="16" uuid="0b3c19bd-7020-46a3-9e5b-fdcec5c6df3a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[UBICACIÓN:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="356" y="71" width="44" height="16" uuid="7ed6f0ff-4b7e-4719-bd29-59121e0cd7c8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="402" y="71" width="100" height="16" uuid="1825f2eb-5c6a-4c14-9b86-bf02d270b984"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="87" width="568" height="20" uuid="42dbca7c-56ae-4f96-8ca0-290a47e71b7f"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO EN QUE SE ENCUENTRA EL EQUIPO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="107" width="568" height="31" uuid="aa0723d4-6478-4670-9d82-817d17b25a9c"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="110" width="550" height="28" uuid="660b5b25-38f8-4f10-90bc-18b77b46c43c"/>
+				<textFieldExpression><![CDATA[$P{descripcionserviciorealizado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="53" splitType="Stretch">
+			<staticText>
+				<reportElement x="1" y="29" width="379" height="19" uuid="fd1af49e-9d82-4ff9-9a5d-c9634907f172"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ACTIVIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="29" width="188" height="19" uuid="026259dd-3b62-43da-aa4e-7b4749cc9f69">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a74a9a69-bfa4-43a5-a3b2-a3f464555476"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="0" width="567" height="30" uuid="859c2ec4-92e7-4fb6-a2f2-8d0687b040ea"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ACTIVIDADES DE MANTENIMIENTO PREVENTIVO Y/O CORRECTIVO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="380" y="0" width="188" height="20" uuid="8dbe54b7-6f08-489e-90c4-374bf4cc01a6">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf0215f3-687e-4316-8f76-5be83e38d8e5"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph firstLineIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="1" y="0" width="379" height="20" uuid="81e32379-5afc-47c4-9e06-07ad5806bc61">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4dff7c63-67c8-42d6-8227-c5c478243cf2"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph firstLineIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tarea}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="54" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="12" width="560" height="30" uuid="822b58cf-8268-4299-a486-b1c0de978237"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Somos expertos en brindar asistencia médica profesional confiable a todos los pacientes víctimas de accidentes de tránsito y accidentes laborales]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement x="-6" y="10" width="567" height="30" uuid="80d7db8a-7f70-48a0-a597-8f7fcd0fb616"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Calle 25 # 28-13 Urbanización el Concorde : Malambo - Atlántico]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="277" splitType="Stretch">
+			<staticText>
+				<reportElement x="1" y="8" width="564" height="21" uuid="eabd57e6-902a-482a-9ec6-67e4ef55b15b"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FALLA REPORTADA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="65" width="564" height="18" uuid="d8ad597a-ee89-4e3a-9166-8bd27d5c9933"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN DEL SERVICIO REALIZADO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="1" y="31" width="564" height="30" uuid="4cd46f1c-f3db-4c5f-b021-5e9b187bd467">
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph firstLineIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fallareportada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="86" width="568" height="30" uuid="986a9b41-65be-466d-a624-9c895f897b22">
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph firstLineIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{descripcionactividad}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="121" width="564" height="18" uuid="7258aadf-c5a4-44a4-9e08-781656a3ab70"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OBSERVACIONES DESPUES DEL SERVICIO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="1" y="141" width="563" height="30" uuid="83e7cae7-86f0-4fc1-b644-05b19b617233">
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph firstLineIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{observacionserviciorealizado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="191" width="253" height="30" uuid="1a73f46d-dc2b-4366-b84a-f364f4ff8e79">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Servicio realizado por]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="190" width="253" height="30" uuid="95c372e6-c588-4a5e-8934-5f71fd959c3c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Recibido a satisfacción]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="220" width="67" height="19" uuid="5556d2bb-688a-4363-8237-9d01b9a1b901"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<text><![CDATA[Nombre: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="220" width="59" height="19" uuid="8b3a4638-f9b9-421a-a502-184b4bcf8f39"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<text><![CDATA[Nombre: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="240" width="69" height="18" uuid="8792662e-bafb-4d60-b134-a9c1df7a59bb"/>
+				<text><![CDATA[Cargo:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="240" width="58" height="19" uuid="e0095ee0-04cd-48fd-b793-3ae10ae03c13"/>
+				<text><![CDATA[Cargo:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="70" y="239" width="100" height="19" uuid="eb37db51-9c7a-44bb-997e-cb14cb687bec"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="70" y="221" width="100" height="18" uuid="b9362abf-aaf2-4c97-9e38-ed84879894ef"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombrepersona}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,67 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilogarantia" ></th:block>
+        <th:block th:include="layout/fragmentos:: estilomantenimientopreventivo_css"></th:block>
+        <title>Ventana registro equipos</title>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+            <div class="row">
+                <h1>Programar mantenimiento preventivo</h1>
+                <nav class="navegacionmantenimientopreventivo">
+                    <a th:href="@{/}">Ir al principal</a>
+                </nav>
+                <div class="formulariomantenimientopreventivo col-12">
+                    <form class="formularioequipo" th:action="@{/guardarpreventivo}" th:object="${equipo}" method="post" >
+                        <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                        <br/>
+                        <select name="seleccionequipo">
+                            <option th:text="'Selecione el equipo'"></option>
+                            <option th:each="selectequipo : ${listaequipo}"
+                                    th:value="${selectequipo.codigo}" 
+                                    th:text="${selectequipo.descripcion}">
+                            </option>
+                        </select>
+                        <br>
+                            <label for="descripcion" class="form-label">Descripcion</label>
+                            <input type="text" name="descripcion" th:field="*{descripcion}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error descripcion</span>
+                            <br/>
+                            <input type="text" name="ubicacion" th:field="*{ubicacion}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}">Error fecha</span>
+                            <br/>
+                            <label for="inventario" class="form-label"> Inventario </label>
+                            <input type="text" name="inventario" th:field="*{inventario}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('inventario')}" th:errors="*{inventario}">Error fecha</span>
+                            <br/>
+                            <select name="seleccionresponsable">
+                                <option th:text="'Selecione responsable'"></option>
+                                <option th:each="selectresponsable : ${listaresponsable}"
+                                        th:value="${selectresponsable.codigo}" 
+                                        th:text="${selectresponsable.nombre}">
+                                </option>
+                            </select><br/>
+                            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </body>
+</html>

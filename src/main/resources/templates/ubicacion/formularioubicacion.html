@@ -1,0 +1,29 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999.xhtml">
+
+    <head>
+        <title>formulario ubicacion</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <div>Ventana formulario ubicacion</div>
+        <a th:href="@{/}" th:text="${'Ir al index'}"></a>
+        <form class="formularioservicio" th:action="@{/guardarubicacion}" th:object="${ubicacion}" method="post">
+            <input type="hidden" name="codigo" th:field="*{codigo}" />
+            <p><label for="descripcion" class="form-label">Agregar servicio</label></p>
+            <p><input type="text" name="descripcion" th:field="*{descripcion}" class="form-control col-sm-4"
+                      placeholder="Registre la ubicacion del servicio" />
+            </p>
+            <p><span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">Error servicio</span>
+            </p>
+            <p><input type="submit" name="guardar" value="Guardar" /></p>
+        </form>
+    </body>
+</html>

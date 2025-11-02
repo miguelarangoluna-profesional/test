@@ -1,0 +1,39 @@
+body{
+    width: 900px;
+    height: 700px;
+    margin: auto;
+    border: solid;
+    background: gold;
+    padding:7px;
+    margin:0 auto;
+}
+
+.logoempresa{
+    border: solid;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    float:left;
+    margin: 12px;
+}
+h1{
+    width: 500px;
+    border: solid;
+    text-align: center;
+    margin: 12px;
+    float: right;
+}
+.piepagina{
+    background: bisque;
+    justify-content: center;
+    text-align: center;
+}
+
+.caja1{
+    width: 800px;
+    height: 70px;
+    margin: 12px;
+    border: 1px solid;
+    padding: 5px;
+
+}

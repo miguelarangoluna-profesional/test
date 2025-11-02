@@ -1,0 +1,92 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999.xhtml">
+
+<head>
+    <title>Ventana registro equipos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/estilosformularioclinica.css" />
+</head>
+
+<body>
+    <div class="contenedorgeneral">
+        <div class="encabezado">
+            <h1>Ventana registro equipos</h1>
+            <h2><img src="imagenes/equiposmedicos.jpg" alt=""></h2>
+        </div>
+        <div class="enlaces">
+            <a th:href="@{/}">Ir al principal</a>
+        </div>
+        <div class="prueba">
+            <form class="formularioregistro" th:action="@{/guardarequipo}" th:object="${equipo}" method="post"
+                enctype="multipart/form-data">
+                <input type="hidden" name="codigo" th:field="*{codigo}" />
+                <p>
+                    <label for="descripcion" class="form-label">Descripcion</label>
+                    <input type="text" name="descripcion" th:field="*{descripcion}" class="form-control col-sm-12" />
+                    <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error descripcion</span>
+                </p>
+                <p>
+                    <label for="marca" class="form-label">Marca:</label>
+                    <input type="text" name="marca" th:field="*{marca}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('marca')}" th:errors="*{marca}">Error marca</span>
+                </p>
+                <p>
+                    <label for="modelo" class="form-label">Modelo:</label>
+                    <input type="text" name="modelo" th:field="*{modelo}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('modelo')}" th:errors="*{modelo}">Error Apellido</span>
+                </p>
+                <p>
+                    <label for="fecha" class="form-label">Fecha:</label>
+                    <input type="date" name="fecha" th:field="*{fecha}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="clasificacion" class="form-label">Clasificación: </label>
+                    <input type="text" name="clasificacion" th:field="*{clasificacion}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('clasificacion')}" th:errors="*{clasificacion}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="ordencompra" class="form-label">Orden de compra:</label>
+                    <input type="text" name="ordencompra" th:field="*{ordencompra}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('ordencompra')}" th:errors="*{ordencompra}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="registroinvima" class="form-label">Registro Invima:</label>
+                    <input type="text" name="registroinvima" th:field="*{registroinvima}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('registroinvima')}" th:errors="*{registroinvima}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="serie" class="form-label">Serie: </label>
+                    <input type="text" name="serie" th:field="*{serie}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('serie')}" th:errors="*{serie}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="subgrupo" class="form-label">Sub grupo:</label>
+                    <input type="text" name="subgrupo" th:field="*{subgrupo}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('subgrupo')}" th:errors="*{subgrupo}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="ubicacion" class="form-label"> Ubicación </label>
+                    <input type="text" name="ubicacion" th:field="*{ubicacion}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="inventario" class="form-label"> Inventario </label>
+                    <input type="text" name="inventario" th:field="*{inventario}" class="form-control col-sm-4" />
+                    <span th:if="${#fields.hasErrors('inventario')}" th:errors="*{inventario}">Error fecha</span>
+                </p>
+                <p>
+                    <label for="ruta" class="form-label">Imagen del equipo</label><br />
+                    <input type="file" name="imagenequipo"><br /><br />
+                </p>
+                <p class="botones">
+                    <input class="btn btn-primary" type="submit" name="guardar" value="Guardar" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

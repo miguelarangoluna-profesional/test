@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Lista de equipo_servicio</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Lista de equipo_servicio</h1></div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarequipo_servicio}" th:text="${'Agregar relacion equipo servicio'}">Agregar</a>
+        
+        <div th:if="${equipo_servicio != null and !equipo_servicio.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Inventario</th>
+                            <th>Marca</th>
+                            <th>Serial</th>
+                            <th>Servicio</th>
+                            <th>Agregar datos tecnicos</th>
+                            </thead>
+                            <tr th:each="equi : ${equipo_servicio}">
+                                <td th:text="${equi.codigo}">Mostrar codigo</td>
+                                <td th:text="${equi.service.codigo}">Mostrar codigo</td>
+                                <td th:text="${equi.equip.inventario}">Mostrar descripcion</td>
+                                <td th:text="${equi.equip.clasificacion}">Mostrar modelo</td>
+                                <td th:text="${equi.equip.descripcion}">Mostrar marca</td>
+                                <td><a th:href="@{/editarequipo_servicio/} + ${equi.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/eliminarequipos_servicio(codigo=${equi.codigo})}" th:text="Eliminar"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${equipo_servicio == null or equipo_servicio.empty}">
+            La lista de la relacion equipos_servicio está vacía
+        </div>
+        
+        
+        
+        
+    </body>
+</html>

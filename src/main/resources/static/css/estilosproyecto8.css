@@ -1,0 +1,62 @@
+body{
+    background: green;
+    width: 900px;
+    height: 800px;
+    border: 1px solid;
+    margin:0 auto;
+    position: relative;
+}
+.caja1{
+    padding: 12px;
+    background: white;
+    border: 1px solid;
+    left: 15px;
+    right: 15px;
+}
+.subcaja1{
+    padding: 7px;
+    background: #c08;
+    border: 1px;
+    right: 20px;
+    left: 20px;
+    border-radius: 50px;
+    
+}
+.caja2{
+    border: solid;
+    position: relative;
+    width: 410px;
+    height: 300px;
+    padding: 5px;
+    background: yellow;
+}
+.subcaja2{
+    width: 400px;
+    height: 250px;
+    border: solid;
+    padding: 3px;
+    background: white;
+    left: auto;
+    right: auto;
+    bottom: 50%;
+    top: 50%;
+}
+.subcaja2-1{
+    border: solid;
+    width: 400px;
+    height: 299px;
+    background: red;
+    left: 50%;
+    right: 50%;
+    bottom: 50%;
+    top:50%;
+}
+p{
+    width: 100px;
+    padding: 12px;
+}
+input{
+    color:blue;
+    padding: 1px;
+    width:150px;
+}

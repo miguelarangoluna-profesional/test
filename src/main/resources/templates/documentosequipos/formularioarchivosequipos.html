@@ -1,0 +1,40 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana cargue de archivos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h2><p>Formulario cargue de documentos de archivos</p></h2>
+        <form th:action="@{/subirupload1}" th:object="${uploadfile}" method="post" enctype="multipart/form-data" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <label for="nombre" class="form-label">Nombre archivo</label>
+            <input type="text" name="namefile" th:field="*{namefile}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('namefile')}" th:errors="*{namefile}">Error descripcion</span>
+            <br/>
+            <br/>
+            <select name="seleccionequipo">
+                <option>Seleción de equipo</option>
+                <option th:each="equip : ${listaequipo}"
+                        th:text="${equip.descripcion}"
+                        th:value="${equip.codigo}">
+                </option>
+            </select>
+            <br/>
+            <br/>
+            <label for="rutafile" class="form-label">Seleccione equipo</label>
+            <input type="text" name="rutafile" th:field="*{rutafile}" class="form-control col-sm-4"/>
+            <br/>
+            <br/>
+            <label for="ruta" class="form-label">ruta archivo</label>
+            <input type="file" name="ruta" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('rutafile')}" th:errors="*{rutafile}">Error marca</span>
+            <br/>
+            <br/>
+            <input type="submit" name="accion" value="Guardar"/>
+        </form>
+        <br/>
+    </body>
+</html>

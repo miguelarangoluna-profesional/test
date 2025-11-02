@@ -1,0 +1,96 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana mantenimientos</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+            <h1>Ventana registro mantenimiento</h1>
+            <div class="row">
+                <div class="col-12">
+                    <nav class="navegacionequipos">
+                        <a th:href="@{/}">Ir al principal</a> 
+                    </nav>
+                </div>
+                <div>
+                    <div th:if="${estado=='visualizar'}">
+                        <h4  th:text="${'Ha seleccionado'}"></h4>
+                        <p th:text="${nameoperario}+ ' -- '+ ${namedescripcion}+ ' '+ ${codigo}"></p>
+                    </div>
+                    <form class="formularioequipo" th:action="@{/guardarmantenimientopreventivo}" th:object="${mantenimientopreventivo}" method="post"
+                          enctype="multipart/form-data">
+                        <div class="trescampos">
+
+                            <div>
+                                <div>
+                                    <input type="hidden" name="codigo" th:field="*{codigo}" />
+                                    <label for="date" class="form-label">Fecha registro</label>
+                                    <input type="date" name="fecharegistro" th:field="*{fecharegistro}"
+                                           class="form-control col-sm-4" />
+                                    <span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">Error
+                                        fecha registro</span>
+                                </div>
+                                <!--
+                                <p th:text="${pruebampap['codigodate']}"></p>
+                                <input type="hidden" name="nom" th:value="${pruebampap['codigodate']}"/>
+                                -->
+                                
+                                <th:block th:if="${listacronograma != null and !listacronograma.empty}">
+
+                                    <th:block th:if="${codigosnotificaciones != null or !codigosnotificaciones.empty }">
+                                        <th:block th:each="validar:${codigosnotificaciones}">
+                                            <input type="hidden" name="codigonotificador" th:value="${validar.codigonotificador}"/>
+                                            <input type="hidden" name="codigodate" th:value="${validar.codigodate}"/>
+                                        </th:block>
+                                    </th:block>                                    
+                                    <div>
+                                        <select name="selectequipo">
+                                            <option>Seleccione equipo</option>
+                                            <option th:each="lcr:${listacronograma}"
+                                                    th:value="${lcr.codigo}"
+                                                    th:text="${lcr?.equip?.descripcion}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </th:block>
+                                <th:block th:if="${nombrenoticator=='novacio'}">
+                                    <th:block th:each="texto : ${matriz}">
+                                        <!--<p th:text="|El nombre del equipo es: ${texto.namequipo} y el codigo del cronograma es: ${texto.codigocronograma}|"></p> -->
+                                        <p th:text="|El nombre del equipo es: ${texto.namequipo} y el codigo del cronograma es: ${texto.codigocronograma}|"></p>
+                                        <input type="hidden" name="selectequipo" th:value="${texto.codigocronograma}"/>
+                                        <input type="hidden" name="codigonotificador" th:value="${texto.codigonotifier}"/>
+                                        <input type="hidden" name="codigodate" th:value="${texto.codigodate}"/>
+                                    </th:block>
+                                </th:block> 
+                                <div>
+                                    <select name="selectoperario">
+                                        <option>Seleccione personal</option>
+                                        <option th:each="lop:${listaoperario}"
+                                                th:value="${lop.codigo}"
+                                                th:text="${lop?.nombrepersona}">
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="botones">
+                            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar" />
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+    </body>
+</html>
+

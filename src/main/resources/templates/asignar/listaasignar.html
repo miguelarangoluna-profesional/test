@@ -1,0 +1,63 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999.xhtml">
+
+    <head>
+        <title>Lista asignar1</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloasignacion_css}"></th:block>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Lista de asignar</h1>
+                <a th:href="@{/}" th:text="${'Ir al index'}">Ir a la ventana principal</a>
+            </header>
+            <section>
+                <nav>
+                    <a th:href="@{/agregarasignar}" th:text="${'Agregar asignar'}" >Agregar ubicacion</a>
+                </nav>
+                <div class="tabla">
+                    <div th:if="${asignacion != null and !asignacion.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <thead class="table-dark">
+                                            <th>Código</th>
+                                            <th>Año-Mes-Día</th>
+                                            <th>Servicio</th>
+                                            <th>Ubicacion</th>
+                                            <th>Frecuencia</th>
+                                            <th sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')">Estados</th>
+                                        </thead>
+                                        <tr th:each="asi,item : ${asignacion}">
+                                            <td th:text="${item.count}">Mostrar codigo</td>
+                                            <td th:text="${asi.fecha}">Mostrar anogarantia</td>
+                                            <td th:text="${asi.service.tiposervicio}">Mostrar servicio</td>
+                                            <td th:text="${asi.ubicaciones.descripcion}">Mostrar periodicidad</td>
+                                            <td th:text="${asi.frecuencia.periodofrecuencia}">Mostrar ubicacion</td>
+                                            <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')"><a th:href="@{/editarasignacion/} + ${asi.codigo}" th:text="Editar"/>
+                                                <a th:href="@{/eliminarasignacion(codigo=${asi.codigo})}" th:text="Eliminar"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="validacion">
+                    <div th:if="${asignacion == null or asignacion.empty}">
+                        La lista de asignar está vacía
+                    </div>        
+                </div> 
+            </section>
+        </div>
+    </body>
+</html>

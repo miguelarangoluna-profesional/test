@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista de equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <a th:href="@{/registrarotroinfo}">Lista datos otra informacion</a>
+        <div><h1>Lista de registros otros servicio</h1></div>
+        <div th:if="${otrainfo != null and !otrainfo.empty}">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <table border="1" class="table">
+                        <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Serial</th>
+                            <th>Acciones</th>
+                        </thead>
+                        <tr th:each="oi : ${otrainfo}">
+                            <td th:text="${oi.codigo}">Mostrar codigo</td>
+                            <td th:text="${oi.marca}">Mostrar marca</td>
+                            <td th:text="${oi.modelo}">Mostrar modelo</td>
+                            <td th:text="${oi.serial}">Mostrar serial</td>
+                            <td><a th:href="@{/editarotrainfo/} + ${oi.codigo}" th:text="Editar"/>
+                                <a th:href="@{/eliminarotrainfo(codigo=${oi.codigo})}" th:text="Eliminar"/></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </div>
+        <br/>
+        <div th:if="${otrainfo == null or otrainfo.empty}">
+            La lista de otros servicios en encuentra vacía
+        </div>
+    </body>
+</html>

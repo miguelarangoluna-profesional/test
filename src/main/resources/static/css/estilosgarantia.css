@@ -1,0 +1,20 @@
+.container{
+    margin: 40px auto;
+}
+
+
+.navgarantia{
+    border-top: solid;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 12px;
+}
+
+.lista{
+    border: solid;
+}
+.tabla{
+    overflow: auto;
+    font-size: 8px;
+}
+

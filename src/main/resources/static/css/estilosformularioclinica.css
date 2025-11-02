@@ -1,0 +1,75 @@
+body{
+    background: gold;
+}
+
+
+.contenedorgeneral{
+    width: 800px;
+    margin: 0 auto;
+}
+.encabezado{
+    background: yellow;
+    text-align: center;
+    margin: 10px auto;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: baseline;
+    align-content: space-around;
+}
+
+img{
+    width: 150px;
+}
+
+.enlaces{
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.prueba{
+    background: yellow;
+    width: 800px;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+.formularioregistro{
+    width: 700px;
+    background: greenyellow;
+    margin: 10px auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.formularioregistro label{
+    width: 200px;
+}
+
+
+
+p{
+    color: black;
+    display: flex;
+    align-content: center;
+}
+label{
+    padding: 2px;
+    margin: 4px;
+}
+input{
+    padding: 3px;
+    width: 250px;
+}
+
+
+.prueba .formularioregistro .botones{
+    background: greenyellow;
+    padding: 3px;
+    display: flex;
+    justify-content: space-around;
+}
+
+
+
+

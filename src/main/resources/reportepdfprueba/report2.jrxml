@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 6.19.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c9aeea92-330e-44be-9e8f-4ac35aa69e34">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<queryString language="SQL">
+		<![CDATA[select codigo, condicion, descripcionactividad, estado from actividad]]>
+	</queryString>
+	<field name="codigo" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
+	</field>
+	<field name="condicion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="condicion"/>
+		<property name="com.jaspersoft.studio.field.label" value="condicion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
+	</field>
+	<field name="descripcionactividad" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcionactividad"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcionactividad"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
+	</field>
+	<field name="estado" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
+	</field>
+	<group name="codigo">
+		<groupExpression><![CDATA[$F{codigo}]]></groupExpression>
+	</group>
+	<group name="condicion">
+		<groupExpression><![CDATA[$F{condicion}]]></groupExpression>
+	</group>
+	<group name="descripcionactividad">
+		<groupExpression><![CDATA[$F{descripcionactividad}]]></groupExpression>
+	</group>
+	<group name="estado">
+		<groupExpression><![CDATA[$F{estado}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="137" splitType="Stretch">
+			<staticText>
+				<reportElement x="125" y="0" width="340" height="46" forecolor="#0F0A09" backcolor="#B6B7BA" uuid="858a17ed-e3ed-4c8a-bb72-16098f7329da"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Avenir Next" size="22" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CLINICA LA VICTORIA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="125" y="70" width="340" height="30" uuid="6ed87da9-6f45-47e4-8567-4c149340113e"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle"/>
+				<text><![CDATA[Somos expertos en brindar asistencia médica profesional confiable a todos los pacientes víctimas de accidentes de tránsito y accidentes laborales]]></text>
+			</staticText>
+			<image>
+				<reportElement x="10" y="5" width="90" height="76" uuid="6f013612-ee12-4e8c-83e9-598439e55829"/>
+				<imageExpression><![CDATA["/Users/miguelarcadioarangoluna/Desktop/Logoclinicavictoria.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="125" y="52" width="185" height="15" uuid="5906af5b-7aef-4e6d-9370-79c8dd9d4812"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Su aliado cuando mas lo necesita]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="65" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="45" forecolor="#0D0A0A" backcolor="#C7716F" uuid="a84d4b8d-742c-4651-9007-a8d22620bf22"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#0D0A0A"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#0D0A0A"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#0D0A0A"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#0D0A0A"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Rounded MT Bold" size="19" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte mantenimiento preventivo equipos medicos]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="21" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="18" uuid="22413342-5d00-4d1d-8cf3-966360da6388"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[CODIGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="0" width="100" height="18" uuid="51f7a769-4b3e-44a6-88c9-e161816ee62d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[CONDICIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="200" y="0" width="180" height="18" uuid="600b031a-96f1-4cbf-a021-e30ca2dd93fa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ACTIVIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="0" width="100" height="18" uuid="3fb58455-20ec-400f-ac00-e4dd90a84154"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="-1" width="100" height="21" uuid="9295f034-06f4-413a-a7f4-3e0c0663fc79">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a094594d-f864-48a9-a181-42e23af0d4e5"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="100" height="20" uuid="722733a3-0db1-4de8-afa5-886353d2d983"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{condicion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="200" y="0" width="180" height="20" uuid="90c3f3d8-8d05-4555-a751-b6428ab37db5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1e1abb8c-890f-45a0-b7b4-1dc282d90755"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{descripcionactividad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="380" y="-1" width="100" height="21" uuid="0708330a-06c7-441f-8c04-f445ed6cc8c7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9373623b-e516-4836-b229-4365e380ebea"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

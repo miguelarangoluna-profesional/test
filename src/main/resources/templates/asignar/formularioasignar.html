@@ -1,0 +1,62 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999.xhtml">
+
+    <head>
+        <title>formulario asignar</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloasignacion_css}"></th:block>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Ventana formulario asignar</h1>
+                <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+            </header>
+            <section>
+                <form class="formularioasignar form-control" th:action="@{/guardarasignar}" th:object="${asignacion}" method="post">
+                    <input type="hidden" name="codigo" th:field="*{codigo}" />
+                    <select name="selec_servicio" class="form-select">
+                        <option>Seleccione servicio</option>
+                        <option
+                            th:each="ser:${listaservicio}"
+                            th:value="${ser.codigo}"
+                            th:text="${ser.tiposervicio}"
+                            >
+                        </option>
+                    </select>
+                    <select name="selec_ubicacion" class="form-select">
+                        <option>Seleccione ubicacion</option>
+                        <option
+                            th:each="ser:${listaubicacion}"
+                            th:value="${ser.codigo}"
+                            th:text="${ser.descripcion}"
+                            >
+                        </option>
+                    </select>
+                    <select name="selec_periodicidad" class="form-select">
+                        <option>Seleccione periodicidad</option>
+                        <option
+                            th:each="per:${listaperiodicidad}"
+                            th:value="${per.codigo}"
+                            th:text="${per.periodofrecuencia}"
+                            >
+                        </option>
+                    </select>
+                    <p><input type="date" name="fecha" th:field="*{fecha}" class="form-control col-sm-4"
+                              placeholder="Fecha de registro" />
+                    </p>
+                    <p><span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error asignacion</span>
+                    </p>
+                    <p><input type="submit" name="guardar" value="Guardar" /></p>
+                </form>
+            </section>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista equipo proveedor</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>lista garantia</div>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+        <a th:href="@{/agregarequipoproveedor}" th:text="${'Agregar equipo proveedor'}">Agregar</a>
+        <div th:if="${equipoproveedor != null and !equipoproveedor.empty}">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <table border="1" class="table">
+                            <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Equipo</th>
+                            <th>Proveedor</th>
+                            <th>Acciones</th>
+                            </thead>
+                            <tr th:each="ep : ${equipoproveedor}">
+                                <td th:text="${ep.codigo}">Mostrar codigo</td>
+                                <td th:text="${ep.equipo.descripcion}">Mostrar anogarantia</td>
+                                <td th:text="${ep.proveedor.razonsocial}">Proveedor Garantia</td>
+                                <td><a th:href="@{/editargarantia/} + ${ep.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/eliminargarantia(codigo=${ep.codigo})}" th:text="Eliminar"/></td>
+                                <td><a th:href="@{/registrargarantia/} + ${ep.codigo}" th:text="${'Registrar datos tecnicos'}"></a></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div th:if="${equipoproveedor == null or equipoproveedor.empty}">
+            La lista de equipo proveedor está vacía
+        </div>
+    </body>
+</html>

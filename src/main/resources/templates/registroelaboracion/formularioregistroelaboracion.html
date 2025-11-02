@@ -1,0 +1,54 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana registro elaboracion</title>
+
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosequipos_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estiloregistroelaboracion_css"></th:block>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="encabezadoformularioregistroelaboracion">Formulario registro elaboracion</h1>
+            <div class="row">
+                <div class="navegacionformularioregistroelaboracion">
+                    <a th:href="@{/}" class="ventanaprincipal">Ir al principal</a>
+                </div>
+                <div class="formularioregistroelaboracion">
+                    <form th:action="@{/guardaregistroelaboracion}" th:object="${registroelaboracion}" method="post" >
+                        <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                        <br/>
+                        <label for="responsable" class="form-label">Responsable</label>
+                        <input type="text" name="responsable" th:field="*{responsable}" class="form-control col-sm-4"/>
+                        <span th:if="${#fields.hasErrors('responsable')}" th:errors="*{responsable}">Error voltajes</span>
+                        <br/>
+                        <label for="cargo" class="form-label">Cargo </label>
+                        <input type="text" name="cargo" th:field="*{cargo}" class="form-control col-sm-4"/>
+                        <span th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}">Error corriente</span>
+                        <br/>
+                        <br/>
+                        <label>Seleccione Equipo</label>
+                        <select class="form-select" name="seleccionequipo">
+                            <option th:text="'Selecione el equipo'"></option>
+                            <option th:each="selectequipo : ${listaequipo}"
+                                    th:value="${selectequipo.codigo}" 
+                                    th:text="${selectequipo.descripcion}">
+                            </option>
+                        </select>
+                        <br/><br/>
+                        <input class="botonregistroelaboracion btn bg-primary"    type="submit" name="guardar" value="Guardar" style="justify-content: center"/>
+                    </form>  
+                </div>
+            </div>
+        </div>
+
+
+
+    </body>
+</html>

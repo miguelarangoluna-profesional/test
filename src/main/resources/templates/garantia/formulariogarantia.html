@@ -1,0 +1,41 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantillageneral:: head_plantilla">
+        <title>formulario Garantia</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+            <div>Formulario Garantia</div>
+            <a th:href="@{/}">Ir al principal</a>
+            <br/>
+            <form th:action="@{/guardargarantia}" th:object="${garantia}" method="post" >
+                <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                <br/>
+                <label for="anogarantia" class="form-label">Año de garantia</label>
+                <input type="text" name="anogarantia" th:field="*{anogarantia}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('anogarantia')}" th:errors="*{anogarantia}">Error compra</span>
+                <br/>
+                <label for="selecionequipo">Selección de equipo</label>
+                <select name="seleccionequipo">
+                    <option th:text="${'Seleccione equipo'}"></option>
+                    <option th:each="equip : ${selecequipo}"
+                            th:text="${equip.descripcion}"
+                            th:value="${equip.codigo}">
+                    </option>
+                </select>
+                <br/>
+                <label for="proveedorequipogarantia" class="form-label">Proveedor equipo garantia</label>
+                <input type="text" name="proveedorequipogarantia" th:field="*{proveedorequipogarantia}" class="form-control col-sm-4"/>
+                <span th:if="${#fields.hasErrors('proveedorequipogarantia')}" th:errors="*{proveedorequipogarantia}">Error valor</span>
+                <br/>
+                <input type="submit" name="guardar" value="Guardar"/>
+            </form>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+    <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilogarantia" ></th:block>
+    <th:block th:include="layout/fragmentos:: estiloscaracteristicasfisicas_css"></th:block>
+    <title>Lista de registro elaboración</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="container">
+        <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+        <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+        <div class="row">
+            <aside th:include="layout/plantillageneral:: barralateralleft" class="col-4"></aside>
+            <div class="col-8">
+                <div><h1>Lista registro elaboración</h1></div>
+                <nav class="navegacioncaracteristicasfisicas">
+                    <a th:href="@{/}" th:text="${'principal'}">Ir al principal</a><br/>
+                    <a th:href="@{/agregarcaracteristicasfisicas}" th:text="${'Agregar caracteristicas fisicas'}">Agregar caracteristicas fisicas equipo</a> 
+                </nav>
+                
+                <div th:if="${listacafi != null and !listacafi.empty}">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col">
+                                <table border="1" class="table">
+                                    <thead class="table-dark">
+                                    <th>Codigo</th>
+                                    <th>Ancho</th>
+                                    <th>Largo</th>
+                                    <th>Fondo</th>
+                                    <th>Descripcion equipo</th>
+                                    <th>Acción</th>
+                                    </thead>
+                                    <tr th:each="caracfisiequipo : ${listacafi}">
+                                        <td th:text="${caracfisiequipo.codigo}">Mostrar codigo</td>
+                                        <td th:text="${caracfisiequipo.ancho}">Mostrar responsable</td>
+                                        <td th:text="${caracfisiequipo.largo}">Mostrar cargo</td>
+                                        <td th:text="${caracfisiequipo.fondo}">Mostrar cargo</td>
+                                        <td th:text="${caracfisiequipo.equipocaracteristicasfisicas.descripcion}">Mostrar descripcion equipo</td>
+                                        <td><a th:href="@{/editarcaracteristicaequiposolovalores/} + ${caracfisiequipo.codigo}" th:text="Editar"/>
+                                            <a th:href="@{/eliminarcaracteristicasequipo(codigo=${caracfisiequipo.codigo})}" th:text="Eliminar"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br/>
+                <div th:if="${listacafi == null or listacafi.empty}">
+                    La lista registro elaboracion está vacía
+                </div>
+            </div>
+
+        </div>
+        <th:block th:replace="layout/plantillageneral:: piepagina"></th:block>
+    </div>
+</body>
+</html>

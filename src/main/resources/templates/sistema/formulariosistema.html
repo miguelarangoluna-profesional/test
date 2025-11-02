@@ -1,0 +1,58 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Ventana sistema</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosequipos_css"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+            <h1>Ventana registro sistema</h1>
+            <div class="row">
+                <div class="col-12">
+                    <nav class="navegacionequipos">
+                        <a th:href="@{/}">Ir al principal</a> 
+                    </nav>
+                </div>
+                <div>
+                    <form class="formulariosistema" th:action="@{/guardarsistema}" th:object="${sistema}" method="post"
+                          enctype="multipart/form-data">
+                        <div class="trescampos">
+                            <div>
+                                <div>
+                                    <input type="hidden" name="codigo" th:field="*{codigo}" />
+                                    <label for="descripcion" class="form-label">Descripcion</label>
+                                    <input type="text" name="descripcion" th:field="*{descripcion}"
+                                           class="form-control col-sm-4" />
+                                    <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error
+                                        descripcion
+                                    </span>
+                                </div>
+                                <div>
+                                    <label for="fecharegistro" class="form-label">Fecha registro</label>
+                                    <input type="date" name="fecharegistro" th:field="*{fecharegistro}" class="form-control col-sm-4" />
+                                    <span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">
+                                        Error fecha registro
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="botones">
+                            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar" />
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+    </body>
+</html>
+

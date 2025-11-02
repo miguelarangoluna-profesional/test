@@ -1,0 +1,56 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Reporte mantenimiento</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header class="d-grid justify-content-around align-content-center">
+                <div>
+                    <img src="../imagenes/manto.jpg" alt="mantenimientopreventivo"><h1>Reporte de actividades</h1>
+                </div>
+                <div>
+                    <a th:href="@{/}" th:text="${'Ir al menú principal'}"></a>
+                </div>
+            </header>
+            <section>
+                <form th:action="@{/guardareportemantenimiento}" method="post">
+                    <table class="table" >
+                        <thead>
+                            <th>Tarea</th>
+                            <th>Estado de tareas</th>
+                        </thead>
+                        <tr th:each="tarea, consecutivo : ${actividad}">
+                            <td th:text="${tarea.Descripcion}">Nombre de la tarea</td>
+                            <td class="d-flex justify-content-around">
+                                <!-- <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="SII" th:checked="${tarea.descripcionactividad == 'SI'}" /> Sí
+                                    <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO" th:checked="${tarea.descripcionactividad == 'NO'}"/> No
+                                    <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO_APLICA" th:checked="${tarea.descripcionactividad == 'NO_APLICA'}"/> No aplica
+                                <input type="radio" th:name="selecciones[__${consecutivo.count}__]" th:value="SI" /> Sí
+                                <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO" /> No
+                                <input type="radio" th:name="selecciones[__${tarea.codigo}__]" th:value="NO_APLICA" /> No aplica
+                                -->
+                                <input type="checkbox" th:attr="name=${consecutivo.count}" th:value="seleccionproducto" />Seleccion checkbox
+                                <input type="radio" th:attr="name=${consecutivo.count}" th:value="Otra" />Otra cosa
+                                <input type="radio" th:name="selecciones__${consecutivo.count}__" th:value="SI" /> Sí
+                                <input type="radio" th:name="selecciones[__${consecutivo.count}__]" th:value="NO" /> No
+                                <input type="radio" th:name="selecciones[__${consecutivo.count}__]" th:value="NO_APLICA" /> No aplica
+                                <input type="radio" th:attr="name=${'seleccion_'+tarea.Descripcion}" th:value="Realizado" th:text="${'Realizado'}"/>
+                                <input type="radio" th:attr="name=${'seleccion_'+tarea.Descripcion}" th:value="No_realizado" th:text="${'No realizado'}"/>
+                                <input type="radio" th:attr="name=${'seleccion_'+tarea.Descripcion}" th:value="No_aplica" th:text="${'No aplica'}"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </form>
+            </section>
+        </div>
+    </body>
+</html>

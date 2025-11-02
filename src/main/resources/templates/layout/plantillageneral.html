@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head th:fragment="head_plantilla">
+        <meta charset="UTF-8">
+    <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: estiloplantillageneral_css}"></th:block>
+    <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    <link rel="icon" th:href="@{../imagenes/pds555.png}">
+</head>
+<body>
+    <div class="container">
+
+        <p>holaddd</p>
+        <div>
+
+            <p>
+                hola
+            </p>
+
+            <p th:if="${#authentication != null}"
+               th:text="'El usuario tiene el rol: ' + ${#authentication.authorities[0]}">
+                No hay roles disponibles
+            </p>
+            <p th:if="${#authentication == null}">
+                Usuario no autenticado
+            </p>
+        </div>
+
+        <header th:fragment="headerplantillageneral" class="row align-items-center">
+            <div class="logoimagen col">
+                <img src="imagenes/logoclinicavictoria.png" alt="logo" class="logoclinica">
+                <h3>Clinica Victoria</h3>
+            </div>
+
+            <nav class="col col-12">
+                <div class="d-flex justify-content-around">
+                    <a th:href="@{/pruebaelementosvacios}" th:text="${'Ir al controlador de pruebas'}">Ir al controladorprueba</a><br/>
+                    <a th:href="@{/pruebaopciones}">ir al formulario</a>
+                </div>
+                <a th:href="@{/pruebareporteactividades4(codigo=4,tarea=${'prueba'})}">Enlace reporte <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-text" viewBox="0 0 16 16">
+                    <path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5M5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z"/>
+                    <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1"/>
+                    </svg></a>
+                <a href="">Youtube</a>
+                <a href="">Facebook</a>
+                <a th:href="@{/logout}" th:text="${'Salida segura'}">Ir a logout</a>
+                <a th:href="@{/login}" th:text="${'Ingreso sistema'}">Ingresar al sistema</a>
+            </nav>
+        </header>
+
+        <nav th:fragment="navegacionplantillageneral" class="row">
+            <div class="col">
+                <a th:href="@{/pruebanotificacion}" th:text="${'Prueba de notificaciones'}"></a>
+                <a href="" class="text-decoration-none">Quienes somos</a>
+                <a href="" class="text-decoration-none">Politicas </a>
+                <a th:href="@{/exportarpdf}" class="text-decoration-none">Servicios</a>
+                <a th:href="@{/GenerarReporte(codigo=${'valorenviado'})}" class="text-decoration-none">Productos</a>
+            </div>
+        </nav>
+        <main th:fragment="mainplantillageneral" class="row">
+            <aside th:fragment="barralateralleft" class="lateraleft col col-2 form-group border-1" style="border: solid">
+                <h2>Enlaces izquierdo</h2>
+                <nav  th:fragment="enlacesleft" class="barrainterna col">
+                    <a sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" th:href="@{/ventanaservicio}">Crear servicios: <svg style="margin-left: 8px" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-card-list" viewBox="0 0 18 18">
+                        <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/>
+                        <path d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8m0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
+                        </svg>
+                    </a>
+
+                    <a th:href="@{/ventanaperiodicidad}">Frecuencia de mantenimiento preventivo</a>
+                    <a th:href="@{/ventanaubicacion}" th:text="${'Crear ubicacion de los servicios'}">Ubicacion</a>
+                    <a th:href="@{/asignar}">Asignar servicio, periodicidad y ubicacion</a>
+                    <a th:href="@{/ventanacaracteristicasfisicas}"
+                       th:text="${'Caracteristicas fisicas'}">Caracteristicas tecnicas</a>
+                    <a th:href="@{/ventanaregistroelaboracion}">Registro elaboracion</a>
+
+                    <a th:href="@{/ventanaequipoproveedor}" th:text="${'Equipo - proveedor'}">
+                        Equipo proveedor
+                    </a>
+
+                    <a th:href="@{/listaresponsable}" th:text="${'Responsable'}">Responsable</a>
+                    <a th:href="@{/ventanaprueba}">Ventana prueba</a>
+                    <a th:href="@{/listapruebainventario}">Ventana prueba th:eacth</a>
+                    <a th:href="@{/listainventario}">Inventario</a><!<!-- th:href="@{/agregarinventario}" -->
+                    <a th:href="@{/ventanaequipo}">Equipo <svg style="margin-left: 8px" xmlns="http://www.w3.org/2000/svg" width="16"
+                                                               height="16" fill="currentColor" class="bi bi-plus-square" viewBox="0 0 16 16">
+                        <path
+                            d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                        <path
+                            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                        </svg></a>
+                    <a th:href="@{/ventanaproveedores}">Proveedor</a>
+                    <a th:href="@{/ventanacompra}">Orden de compra</a>
+                    <a th:href="@{/ventanainventario}">Inventario</a>
+                    <a th:href="@{/ventanadatotecnico}">Datos tecnicos</a>
+                    <a th:href="@{/ventanaotrainformacion}">Otra informacion</a>
+                    <a th:href="@{/ventanaotrapreventivo}">Preventivo <svg style="margin-left: 8px" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-calendar-week" viewBox="0 0 16 16">
+                        <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+                        <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+                        </svg>
+                    </a>
+                    <a th:href="@{/ventanaequipodatotecnico}">Equipo dato tecnico</a>
+                    <a th:href="@{/subirarchivos}" th:text="${'Subir archivos'}">Ventana upload archivos</a>
+                    <a th:href="@{/ventanausuario}" th:text="${'Registrar user'}">Usuario</a>
+                    <a th:href="@{/eventoA}" th:text="${'Ventana prueba'}">prueba</a>
+                    <a th:href="@{/pruebaaddviewcontroller}" th:text="${'Ventana AddViewController'}">ventana AddViewController</a>
+                </nav>
+            </aside>
+            <section th:fragment="contenidoplantillageneral" class="cuerpo col col-9">
+                <h2>seccion</h2>
+                <div class="tarjetones row">
+                    <div class="tarjetas row justify-content-around">
+                        <div class="card">
+                            <a href="http://www.google.com"><img src="imagenes/equiposmedicos.jpg" class="imagenplantilla card-img-top" alt="imagen"></a>
+                            <div class="card-body">
+                                <h5 class="card-title" style="width: 300px;">Equipos medicos</h5>
+                                <p class="card-text">Toda la información del equipo los encuentra aquí.</p>
+                                <a th:href="@{/ventanaequipo}" class="btn btn-primary">Ir a equipo</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img src="imagenes/proveedores.jpg" class="imagenplantilla card-img-top" alt="logoproveedores">
+                            <div class="card-body">
+                                <h5 class="card-title">Proveedores</h5>
+                                <p class="card-text">Registre los proveedores de los equipos biomedicos de su clinica</p>
+                                <a th:href="@{/listasprovee}" class="btn btn-primary">Proveedores</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img src="imagenes/cronograma.jpg" class="imagenplantilla card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Cronograma</h5>
+                                <p class="card-text">Programe el cronograma de sus equipos en este enlace</p>
+                                <!-- <a th:href="@{/ventanacronograma}" class="btn btn-primary">Cronograma</a> -->
+                                <a th:href="@{/listarcronograma}" class="btn btn-primary">Cronograma</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tarjetas row justify-content-around">
+                        <div class="card">
+                            <a th:href="@{/notificador}"><img src="imagenes/mantenimiento.png" class="imagenplantilla card-img-top" alt="imagen"></a>
+                            <div class="card-body">
+                                <h5 class="card-title">Relacion cronograma sistema</h5>
+                                <p class="card-text">Relacion para el cronograma con los sistema que incluirá el equipo</p>
+                                <a th:href="@{/ventanarelacioncronogramasistema}" class="btn btn-primary">Registrar</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <a th:href="@{/pruebanotificacion}"><img src="imagenes/notificador.png" class="imagenplantilla card-img-top" alt="imagen"></a>
+                            <div class="card-body">
+                                <h5 class="card-title">Notificador</h5>
+                                <p class="card-text">Programe aquí sus notificaciones con los equipos.</p>
+                                <div class="m-1 d-flex justify-content-around ">
+                                    <a th:href="@{/notificador(nombre='registrar')}" class="btn btn-primary">Noti</a>
+                                    <a th:href="@{/notificador1}" class="btn btn-secondary">Noti1</a>
+                                    <a th:href="@{/notificador2}" class="btn btn-success">Noti2</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img src="imagenes/mantenimientopreventivo.jpg" class="imagenplantilla card-img-top" alt="logoproveedores">
+                            <div class="card-body">
+                                <h5 class="card-title">Mantenimiento preventivo</h5>
+                                <p class="card-text">Proveedores y configuracion de registros</p>
+                                <a th:href="@{/ventanamanto}" class="btn btn-primary">Preventivo</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img src="imagenes/contabilidad.jpeg" class="imagenplantilla card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Sistema - Actividad</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <div class="d-flex justify-content-around m-1">
+                                    <a th:href="@{/ventanaregistrosistema}" class="btn btn-primary m-1">Sistema</a>
+                                    <a th:href="@{/ventanadeactividades}" class="btn btn-secondary m-1">Actividad</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img src="imagenes/reportes.png" class="imagenplantilla card-img-top" alt="reportes">
+                            <div class="card-body">
+                                <h5 class="card-title">Reportes</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <div class="d-flex justify-content-around m-1">
+                                    <a th:href="@{/ventanareportes}" class="btn btn-primary m-1">Reportes <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-card-checklist" viewBox="0 0 16 16">
+                                        <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/>
+                                        <path d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0"/>
+                                        </svg></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer th:fragment="piepagina" class="row text-center form-group">
+            <p>info@clinicalavictoria.com</p>
+        </footer>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

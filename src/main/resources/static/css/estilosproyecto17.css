@@ -1,0 +1,31 @@
+body{
+    background: gray;
+}
+
+
+.maqueta{
+    border: 1px solid;
+    width: 700px;
+    height: 600px;
+    margin: 0 auto;
+}
+
+table{
+
+    border-spacing: 2px;
+    font-size: 4px;
+}
+
+section{
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+    background: gold;
+}
+
+.formulario{
+    color: wheat;
+    background: green;
+    padding: 30px;
+    border: solid 1px;
+    font-size: 12px;
+}

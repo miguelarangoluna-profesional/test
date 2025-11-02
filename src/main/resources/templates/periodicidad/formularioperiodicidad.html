@@ -1,0 +1,127 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista periodicidad</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estiloperiodicidad_css}"></th:block>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+            <main>
+                <h1>Ventana registro periodicidad para el equipo</h1>
+                <section>
+                    <a class="enlaceperiodicidad" th:href="@{/}">Ir al principal</a>
+                    <div class="formulario">
+                        <form class="formularioperiodicidad" th:action="@{/guardarperiodoequipo}" th:object="${periodicidad}" method="post" >
+                            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                            <label>Seleccione la frecuencia:
+                                <select name="Seleccion" th:field="*{periodofrecuencia}" class="form-select">
+                                <option th:each="genero : ${generos}"
+                                        th:value="${genero}"
+                                        th:text="${genero}">
+                                </option>
+                            </select></label>
+                            <span th:if="${#fields.hasErrors('periodofrecuencia')}" th:errors="*{periodofrecuencia}"></span>
+                            <br/>
+                            <!--
+                            <input type="text" name="descripcionperiodicidad" th:field="*{descripcionperiodicidad}"/>
+                            <span th:if="${#fields.hasErrors('descripcionperiodicidad')}" th:errors="*{descripcionperiodicidad}">Error fecha</span>
+                            <br/>
+                            -->
+                            <label>Seleccione el mes del año:
+                            <select name="descripcionperiodicidad" th:field="*{descripcionperiodicidad}" class="form-select">
+                                <option th:each="mes : ${mesesdelaño}"
+                                        th:value="${mes}"
+                                        th:text="${mes}">
+                                </option>
+                            </select></label>
+                            <br/>
+                            <label for="fecha" class="form-label">Fecha de registro: </label>
+                            <input type="date" name="fecharegistro" th:field="*{fecharegistro}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">Error fecha</span>
+                            <br/>
+                            <div class="botones">
+                                <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>
+
+<!-- 
+
+
+<select id="genero" th:field="*{genero}">
+            <option value="" disabled selected>Seleccione un género</option>
+            <option th:each="genero : ${generos}" th:value="${genero}" th:text="${genero}"></option>
+        </select>
+
+
+
+
+<select name="periodo" th:field="*{descripcionperiodicidad}">
+                                <option value="seleciones">Seleccione</option>
+                                <option value="Anual">Anual</option>
+                                <option value="Semestral">Semestral</option>
+                                <option value="cuatrimestral">Cuatrimestral</option>
+                                <option value="trimestral">Trimestral</option>
+                                <option value="bimestral">Bimestral</option>
+                            </select>
+
+ <div class="formulario">
+                        <form class="formularioperiodicidad" th:action="@{/guardarperiodoequipo}" th:object="${periodicidad}" method="post" >
+                            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+                            <br/>
+                            <label>Selecione el mes</label>
+                            <select name="mes">
+                                <option>Seleccione</option>
+                                <option>Enero</option>
+                                <option>Febrero</option>
+                                <option>Marzo</option>
+                                <option>Abril</option>
+                                <option>Mayo</option>
+                                <option>Junio</option>
+                                <option>Julio</option>
+                                <option>Agosto</option>
+                                <option>Septiembre</option>
+                                <option>Octubre</option>
+                                <option>Noviembre</option>
+                                <option>Diciembre</option>
+                            </select>
+                            <br/>
+                            <label for="descripcion" class="form-label">Mes</label>
+                            <input type="text" name="descripcionperiodicidad" th:field="*{descripcionperiodicidad}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('descripcionperiodicidad')}" th:errors="*{descripcionperiodicidad}">Error descripcion</span>
+                            <br/>
+                            <select name="periodo">
+                                <option>Seleccione</option>
+                                <option>Anual</option>
+                                <option>Semestral</option>
+                                <option>Cuatrimestral</option>
+                                <option>Trimestral</option>
+                                <option>Bimestral</option>
+                            </select>
+                            <label for="fecha" class="form-label">Fecha: </label>
+                            <input type="date" name="fecharegistro" th:field="*{fecharegistro}" class="form-control col-sm-4"/>
+                            <span th:if="${#fields.hasErrors('fecharegistro')}" th:errors="*{fecharegistro}">Error fecha</span>
+                            <br/>
+                            <div class="botones">
+                                <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </form>
+                    </div>
+
+-->

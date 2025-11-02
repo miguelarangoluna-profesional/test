@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista de equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Relacion equipo datos tecnicos</h1></div>
+        <a th:href="@{/agregarequipodato}" th:text="${'Agregar equipo datotecnico'}">Agregar equipo dato tecnico</a>
+        <br/>
+        <div th:if="${relacionequipodatotecnico != null and !relacionequipodatotecnico.empty}">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <table border="1" class="table">
+                        <thead class="table-dark">
+                            <th>[[#{relacionequipodatotecnico.codigo}]]</th>
+                            <th>[[#{relacionequipodatotecnico.equipo}]]</th>
+                            <th>[[#{relacionequipodatotecnico.dato}]]</th>
+                            <th>[[#{relacionequipodatotecnico.acciones}]]</th>
+                        </thead>
+                        <tr th:each="equi : ${relacionequipodatotecnico}">
+                            <td th:text="${equi.codigo}">Mostrar codigo</td>
+                            <td th:text="${equi.equipos.descripcion}">Mostrar descripcion</td>
+                            <td th:text="${equi.datotecnico.voltaje}">Mostrar modelo</td>
+                            <td><a th:href="@{/editar/} + ${equi.codigo}" th:text="Editar"/>
+                                <a th:href="@{/eliminar(codigo=${equi.codigo})}" th:text="Eliminar"/></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </div>
+        <br/>
+        <div th:if="${relacionequipodatotecnico == null or relacionequipodatotecnico.empty}">
+            La lista de equipos está vacía
+        </div>
+    </body>
+</html>

@@ -1,0 +1,124 @@
+body{
+    background:  #d1f2eb ;
+}
+.container{
+    margin: 40px auto;
+    background:   #e8f8f5;
+}
+
+img{
+    width: 50%;
+    height: 50%;
+}
+header{
+    background:  #f8f9f9 ;
+}
+
+.cuerpo > h2{
+    text-align: center;
+
+}
+
+
+.encabezado{
+    display: flex;
+
+}
+
+.sudseccion{
+    background: gainsboro;
+}
+
+.logoimagen{
+    background: burlywood;  
+    display: flex;
+    align-items: center;
+}
+
+.logoimagen h1{
+    font-size: 50px;
+}
+.logoclinica{
+    padding: 12px;
+    width: 100px;
+    height: 100px;
+    opacity: 0.6;
+    transition: 6000ms;
+}
+
+header{
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+header>nav{
+    display: flex;
+    justify-content: space-around;
+}
+
+
+
+nav>a{
+    text-align: center;
+    text-decoration: none;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.dropdown{
+    margin-bottom: 12px;
+}
+
+nav >div{
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 12px;
+}
+
+.sudseccion > div{
+    background: white;
+}
+main{
+    margin-bottom: 34px;
+    padding: 4px;
+}
+
+.lateraleft{
+    margin-right: 2px;
+    padding: 4px;
+    gap:12px;
+}
+
+.barrainterna>a{
+    display: flex;
+    margin: 10px 0 10px 0;
+    border: solid green;
+    font-size: 12px;
+    justify-content: start;
+}
+
+
+.cuerpo{
+    background: #cd6155;
+
+}
+
+
+section{
+    padding: 12px;
+}
+
+.lateralrigh{
+    margin-left: 2px;
+    padding: 4px;
+}
+.lateralrigh >nav{
+    display: grid;
+    background: yellow;
+}
+
+.tarjetones{
+    display: flex;
+    justify-content: space-around;
+    background:  #7d6608;
+    padding: 12px;
+}

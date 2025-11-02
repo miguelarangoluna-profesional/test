@@ -1,0 +1,53 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Consulta Query</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilolistaquery_css}"></th:block>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Listado de Query</h1>
+                <a th:href="@{/}" th:text="${'Ir al enlace'}"></a>
+            </header>
+            <section>
+                <div th:if="${consultas != null and !consultas.empty}">
+                    <div class="tablaequipos d-flex justify-content-center">
+                        <div class="col">
+                            <table style="font-size: 8px" border="1" class="table ">
+                                <caption>lista de equipos registrados</caption>
+                                <thead class="table-dark">
+                                    <th>Inventario</th>
+                                    <th>Ubicacion</th>
+                                    <th>Periodicidad</th>
+                                    <th>Tipo servicio</th>
+                                    <th>Estado</th>
+                                </thead>
+                                <tr th:each="con : ${consultas}">
+                                    <td th:text="${con.descripcion}">Inventario</td>
+                                    <td th:text="${con.ubicacion}">Ubicacion</td>
+                                    <td th:text="${con.periodicidad}">Periodicidad</td>
+                                    <td th:text="${con.tipoServicio}">Tipo servicio</td>
+                                    <td th:text="${con.estado}">estado</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <th:block th:if="${consultas == null or consultas.empty}">
+                    La lista de asignacion del query consultas está vacía
+                </th:block>
+            </section>
+        </div>
+    </body>
+</html>

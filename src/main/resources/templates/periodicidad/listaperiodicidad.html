@@ -1,0 +1,70 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista periodicidad</title>
+    <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+    <th:block th:insert="~{layout/fragmentos:: estiloperiodicidad_css}"></th:block>
+    <body>
+        <div class="container">
+            <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+            <main>
+                <nav>
+                    <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+                    <a th:href="@{/agregarperiodicidad}" th:text="${'Agregar periodicidad'}">Agregar</a>
+                </nav>
+                <section>
+                    <h1>Lista de periodicidad</h1>
+                    <div th:if="${periodicidad != null and !periodicidad.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <caption>lista de periodos en la clinica</caption>
+                                        <thead class="table-dark">
+                                        <th>Items</th> 
+                                        <th>Codigo</th> 
+                                        <th>Mes de frecuencia</th>
+                                        <th>Frecuencia</th>
+                                        <th>Fecha registro</th>
+                                        <th>lista fechas</th>
+                                        <th>Acciones</th>
+                                        </thead>
+                                        <tr th:each="periodo, listperiodo : ${periodicidad}">
+                                            <td th:text="${listperiodo.count}"></td>
+                                            <td th:text="${periodo.codigo}">Mostrar codigo</td>
+                                            <td th:text="${periodo.descripcionperiodicidad}"></td>
+                                            <td th:text="${periodo.periodofrecuencia}">Mostrar descripcion</td>
+                                            <td th:text="${periodo.fecharegistro}">Mostrar modelo</td>
+                                            <td th:text="${'texto - '+listperiodo.count}"></td>
+                                            <td><a class="btn btn-primary" th:href="@{/editarperiodo/} + ${periodo.codigo}" th:text="Editar"/>
+                                                <a class="btn btn-secondary" th:href="@{/eliminarperiodo(codigo=${periodo.codigo})}" th:text="Eliminar"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div th:if="${periodicidad == null or periodicidad.empty}">
+                        La lista de periodicidad está vacía
+                    </div>
+                </section>
+            </main>
+        </div>
+
+
+
+
+
+
+
+
+    </body>
+</html>

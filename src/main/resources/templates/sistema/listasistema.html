@@ -1,0 +1,66 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Sistema</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+            <nav th:insert="~{layout/plantillageneral:: navegacionplantillageneral}"></nav>
+            <div class="row">
+                <aside th:replace="~{layout/plantillageneral:: barralateralleft}" class="col-3"></aside>
+                <div class="col-9">
+                    <nav class="d-flex justify-content-around">
+                        <a th:href="@{/}" th:text="${'Menu principal'}"></a>
+                        <a th:href="@{/agregarsistema}" th:text="${'Registrar sistema'}"></a>
+                    </nav>
+                    <section>
+                        <div class="presentacioninformacion">
+                            <div th:if="${listsistema != null and !listsistema.empty}">
+                                <div class="container">
+                                    <div class="tablaequipos row">
+                                        <div class="col">
+                                            <table style="font-size: 8px" border="1" class="table">
+                                                <caption>lista de sistemas registrados</caption>
+                                                <thead class="table-dark">
+                                                    <th>Codigo</th>
+                                                    <th>Consecutivo</th>
+                                                    <th>Descripcion</th>
+                                                    <th sec:authorize="hasRole('ROLE_operativo') or hasRole('ROLE_admin')" >Acciones</th>
+                                                </thead>
+                                                <tr th:each="equi, contador : ${listsistema}">
+                                                    <td th:text="${equi.codigo}">codigo equipo</td>
+                                                    <td th:text="${contador.count}">Consecutivo</td>
+                                                    <td th:text="${equi.descripcion}">Descripcion</td>
+                                                    <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" >
+                                                        <a th:href="@{/editarsistema/} + ${equi.codigo}" th:text="Editar"/>
+                                                        <a th:href="@{/eliminarsistema(codigo=${equi.codigo})}" th:text="Eliminar"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div th:if="${listsistema == null or listsistema.empty}">
+                                La lista de sistema está vacía
+                            </div>
+                    </section>
+                </div>
+            </div>
+            <footer th:insert="~{layout/plantillageneral::piepagina}"></footer>
+        </div>
+    </body>
+</html>
+

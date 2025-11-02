@@ -1,0 +1,42 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantillageneral:: head_plantilla">
+        <title>Lista de equipos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <a th:href="@{/agregarcompra}" th:text="${'Agregar compra'}">Agregar proveedor</a>
+        <div><h1>Lista de compra</h1></div>
+        <div th:if="${compra != null and !compra.empty}">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <table border="1" class="table">
+                        <thead class="table-dark">
+                            <th>Codigo</th>
+                            <th>Orden de compra</th>
+                            <th>Valor</th>
+                            <th>Valor prueba</th>
+                            <th>Acciones</th>
+                        </thead>
+                        <tr th:each="comp : ${compra}">
+                            <td th:text="${comp.codigo}">Mostrar codigo</td>
+                            <td th:text="${comp.ordencompra}">Mostrar compra</td>
+                            <td th:text="${comp.valor}">Mostrar valor</td>
+                            <!--<td th:text="${#numbers.formatDecimal(comp,0,'GROUPING')}"></td> -->
+                            <td th:utext="${#numbers.formatCurrency(comp.valor)}"></td>
+                            <td><a th:href="@{/editarcompra/} + ${comp.codigo}" th:text="Editar"/>
+                                <a th:href="@{/eliminarcompra(codigo=${comp.codigo})}" th:text="Eliminar"/></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </div>
+        <br/>
+        <div th:if="${compra == null or compra.empty}">
+            La lista de compra está vacía
+        </div>
+    </body>
+</html>

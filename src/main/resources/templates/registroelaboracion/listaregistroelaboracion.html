@@ -1,0 +1,61 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista de registro elaboración</title>
+    <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+    <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+    <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+    <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+    <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+    <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+    <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+    <th:block th:include="layout/fragmentos:: estilosequipos_css"></th:block>
+    <th:block th:include="layout/fragmentos:: estiloregistroelaboracion_css"></th:block>
+</head>
+<body>
+    <div class="container">
+        <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+        <h1>Lista registro elaboración</h1>
+        <div class="enlaceslistaregistroelaboracion">
+            <a th:href="@{/}" th:text="${'Ir al principal'}">Ir al principal</a><br/>
+            <a th:href="@{/agregaregistroelaboracion}" th:text="${'Agregar registro elaboracion'}">Agregar registro elaboración</a>
+        </div>
+        
+        
+        
+        <div>
+            <div th:if="${registroelaboracion != null and !registroelaboracion.empty}">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <table border="1" class="table">
+                                <thead class="table-dark">
+                                <th>Codigo</th>
+                                <th>Responsable</th>
+                                <th>Cargo</th>
+                                <th>Equipo</th>
+                                <th>Acción</th>
+                                </thead>
+                                <tr th:each="registro : ${registroelaboracion}">
+                                    <td th:text="${registro.codigo}">Mostrar codigo</td>
+                                    <td th:text="${registro.responsable}">Mostrar responsable</td>
+                                    <td th:text="${registro.cargo}">Mostrar cargo</td>
+                                    <td th:text="${registro.registroelaboracionequipo.descripcion}">Mostrar cargo</td>
+                                    <td><a th:href="@{/editaregistroelabora/} + ${registro.codigo}" th:text="Editar"/>
+                                        <a th:href="@{/eliminaregistroelabora(codigo=${registro.codigo})}" th:text="Eliminar"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <div th:if="${registroelaboracion == null or registroelaboracion.empty}">
+                La lista registro elaboracion está vacía
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

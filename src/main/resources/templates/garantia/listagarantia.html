@@ -1,0 +1,80 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+    <th:block th:include="layout/fragmentos:: bootstrap_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: fontawesome_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilosindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: stiloindex_css" ></th:block>
+    <th:block th:include="layout/fragmentos:: jquery_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: popper_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: bootstrap_js" ></th:block>
+    <th:block th:include="layout/fragmentos:: estilogarantia" ></th:block>
+    <title>Lista Garantia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <header th:replace="layout/plantillageneral:: headerplantillageneral"></header>
+        <nav th:replace="layout/plantillageneral:: navegacionplantillageneral"></nav>
+        <div class="row">
+            <aside th:include="layout/plantillageneral:: barralateralleft" class="col-4"></aside>
+            <section class="col-8">
+                <div class="container">
+                    <section class="row">
+                        <div ><h1>Lista de garantia</h1></div>
+                        <nav class="navgarantia col col-12">
+                            <a th:href="@{/}" th:text="${'Ir al principal'}">Principal</a>
+                            <a th:href="@{/agregargarantia}" th:text="${'Agregar garantia'}">Agregar</a>
+                        </nav>
+
+                        <div class="tabla col-12">
+                            <div th:if="${garantia != null and !garantia.empty}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col">
+                                            <table border="1" class="tabla table">
+                                                <caption class="text-center font-weight-bold">Lista de garantias</caption>
+                                                <thead class="table-dark">
+                                                <th>[[#{garantia.codigo}]]</th>
+                                                <th>[[#{garantia.anogarantia}]]</th>
+                                                <th>[[#{garantia.proveedorequipogarantia}]]</th>
+                                                <th>[[#{garantia.descripcionequipo}]]</th>
+                                                <th>[[#{garantia.acciones}]]</th>
+                                                <th>Otras</th>
+                                                </thead>
+                                                <tr th:each="ga : ${garantia}">
+                                                    <td th:text="${ga.codigo}">Mostrar codigo</td>
+                                                    <td th:text="${ga.anogarantia}">Mostrar anogarantia</td>
+                                                    <td th:text="${ga.proveedorequipogarantia}">Proveedor Garantia</td>
+                                                    <td th:text="${ga.garantiaequipo.marca}">Descripcion del equipo</td>
+                                                    <td><a th:href="@{/editargarantia/} + ${ga.codigo}" th:text="Editar" />
+                                                        <a th:href="@{/eliminargarantia(codigo=${ga.codigo})}" th:text="Eliminar" />
+                                                    </td>
+                                                    <td><a th:href="@{/registrargarantia/} + ${ga.codigo}"
+                                                           th:text="${'Registrar datos tecnicos'}"></a></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div th:if="${garantia == null or garantia.empty}">
+                                La lista de garantia está vacía
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <footer th:fragment="piepagina" class="row text-center form-group">
+                <p>miguelarango3777@hotmail.com</p>
+            </footer>
+
+        </div>
+    </div>
+
+
+</body>
+</html>

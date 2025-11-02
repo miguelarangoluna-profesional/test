@@ -1,0 +1,72 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista cronograma</title>
+        <link rel="icon" th:href="@{../imagenes/cronogramaequipo.jpg}">
+            <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: estiloplantillageneral_css}"></th:block>
+            <th:block th:insert="~{layout/fragmentos:: estilocronogramamanto_css}"></th:block>
+            <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="row">
+                <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+                <h1>Lista de cronograma</h1>
+                <div class="row">
+                    <nav>
+                        <a th:href="@{/}" th:text="${'Ventana principal'}"></a>
+                        <a th:href="@{/testnotificador}" th:text="${'testprueba'}"></a>
+                        <a th:href="@{/agregarcronograma}" th:text="${'Agregar cronograma'}">Agregar</a>
+                    </nav>
+                </div>
+                <div class="row">
+                    <div th:if="${cronograma != null and !cronograma.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <thead class="table-dark">
+                                            <th>Items</th>
+                                            <th>Equipo</th>
+                                            <th>Servicio</th>
+                                            <th>Periodicidad</th>
+                                            <th>Mes mantenimiento</th>
+                                            <th>Recuerdame</th>
+                                            <th class="text-center">Acciones</th>
+                                        </thead>
+                                        <tr th:each="crono,contador : ${cronograma}">
+                                            <td th:text="${contador.count}"></td>
+                                            <td th:text="${crono?.Nameequipo}">Equipo</td>
+                                            <td class="hidden" th:text="${contador.count}">items</td>
+                                            <td th:text="${crono?.Servicio}">Servicio</td>
+                                            <td th:text="${crono?.Frecuencia}">Periodicidad</td>
+                                            <td th:text="${crono?.Mes}">Mes mantenimiento</td>
+                                            <!--<td th:text="${#dates.format(crono?.equip?.fecha, 'yyyy-MM-dd')}">Mostrar descripcion</td> -->
+                                            <td class="text-center" th:text="${crono?.recordarme}+' días '">Mostrar modelo</td>
+                                            <td class="d-flex justify-content-around"><a class="btn btn-primary" th:href="@{/editarcronograma/} + ${crono.Frecuencia}" th:text="Editar"/>
+                                                <a class="btn btn-secondary" th:href="@{/eliminarcronograma(codigo=${crono.Frecuencia})}" th:text="Eliminar"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <br/><!-- comment -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div th:if="${cronograma == null or cronograma.empty}">
+                        La lista de cronograma está vacía
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

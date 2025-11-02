@@ -1,0 +1,38 @@
+body{
+    background: greenyellow;
+}
+
+.contenedor{
+    width: 800px;
+    height: 700px;
+    margin: 20px auto;
+    border: solid;
+    display: grid;
+    align-items:start;
+}
+
+.titulo{
+    border: solid;
+    display: flex;
+    justify-content: center;
+    background: goldenrod;
+}
+
+.enlaces{
+    border: solid;
+    display: flex;
+    justify-content: space-around;
+}
+
+.tabla{
+    border: solid;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+
+.validacion{
+    border: solid;
+    display: flex;
+    justify-content: center;
+}

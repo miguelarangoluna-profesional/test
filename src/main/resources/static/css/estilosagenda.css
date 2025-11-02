@@ -1,0 +1,118 @@
+.general {
+    background: #0F2027;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: rgb(242, 242, 243)dient(to right, #2C5364, #203A43, #0F2027);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    width: 850px;
+    margin: auto;
+    border: solid 3px;
+}
+
+header {
+    width: 800px;
+    border: solid 2px;
+    margin: auto;
+}
+
+label{
+    color: blue;
+    width: 100px;
+}
+label input{
+    width: 200px;
+}
+.formulario {
+    justify-content: start;
+    padding: 4px;
+    border: 2px solid green;
+    width: 300px;
+    margin: 12px;
+}
+
+header h1 {
+    color: blue;
+    padding: 1px;
+    border-bottom: solid;
+    margin: auto;
+    background: gold;
+    text-align: center;
+}
+
+.menu {
+    margin: 2px;
+    border: solid;
+    margin: 20px;
+}
+
+.menu {
+    margin: 1px;
+    padding: 2px;
+}
+
+.menu .row .tabla-1 .tabla {
+    margin: 2px;
+    border: solid;
+    margin: 20px;
+}
+
+.tarjeta {
+    margin: 12px;
+    padding: 3px;
+    width: 450px;
+}
+
+.lista {
+    width: 200px;
+    margin: 1px;
+    font-size: 8px;
+}
+
+.tabla {
+    border: solid;
+    margin: 100px;
+}
+
+.tabla-1 {
+    border: solid;
+    margin: 100px;
+    margin: auto;
+}
+
+.datos-cliente {
+    font-size: small;
+    padding: 12px;
+    margin: 15px;
+}
+
+h1 {
+    font-size: 12px;
+}
+
+.pruebaxx .formato .datos p {
+    margin: 3px;
+    padding: 1px;
+    color: forestgreen;
+}
+
+.buscar {
+    width: 90px;
+    color: white;
+    background: rgb(19, 19, 141);
+
+}
+
+.listar {
+    width: 80px;
+    color: black;
+    background: red;
+
+}
+
+.registrar {
+    width: 90px;
+    color: black;
+    background: greenyellow;
+
+}

@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Ventana asignar periodicidad</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/estilosequipos.css}"/>
+    </head>
+    <body>
+        <div><h1>Ventana para asignar periodicidad para el equipo</h1></div>
+
+        <a th:href="@{/}">Ir al principal</a><br/>
+        <p>El equipo selecccionado es: [[${equipo.descripcion}]]</p>
+        <form class="formularioperiodicidad" th:action="@{/guardarasignacionperiodoequipo}" th:object="${equipo}" method="post" >
+            <input type="hidden" name="codigo" th:field="*{codigo}"/>
+            <br/>
+            <br/>
+            <select name="selecionperiodo">
+                <option>Seleccione periodo </option>
+                <option th:each="selectequip : ${periodo}"
+                        th:value="${selectequip.codigo}"
+                        th:text="${selectequip.descripcionperiodicidad}">
+                </option>
+            </select>
+            <br/>
+            <label for="descripcion" class="form-label">Descripcion</label>
+            <input type="text" name="descripcion" th:field="*{descripcion}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}">Error descripcion</span>
+            <br/>
+            <label for="fecha" class="form-label">Fecha: </label>
+            <input type="date" name="fecha" th:field="*{fecha}" class="form-control col-sm-4"/>
+            <span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error fecha</span>
+            <br/>
+            <input class="btn btn-primary" type="submit" name="guardar" value="Guardar"/>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </form>
+        
+        
+
+
+
+    </body>
+</html>

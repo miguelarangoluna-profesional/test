@@ -1,0 +1,26 @@
+.registro{
+    background: orange;
+    text-align: center;
+}
+.cuerpo{
+    background: goldenrod;
+}
+.titulo{
+    color: blue;
+}
+.carro{
+    padding: 12px;
+    height: 200px;
+    width: 100%;
+}
+.tienda{
+    border: solid;
+    background: aqua;
+}
+.formularioagenda{
+    margin: 100px;
+    width: 50%;
+    justify-content: center;
+    padding: 12px;
+    border: solid blue;
+}

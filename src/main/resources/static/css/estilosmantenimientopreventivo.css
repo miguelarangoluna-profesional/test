@@ -1,0 +1,22 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 5 ago 2024, 19:40:02
+    Author     : miguelarcadioarangoluna
+*/
+.formulariomantenimientopreventivo{
+    display: flex;
+    border: solid;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+}
+
+.navegacionmantenimientopreventivo{
+    display: flex;
+    justify-content: space-around;
+    border:solid;
+    margin-bottom: 14px;
+}

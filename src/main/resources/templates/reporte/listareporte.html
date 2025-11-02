@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Eliminar reporte</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div><h1>Lista de reportes</h1></div>
+        <a th:text="${'Ir al principal'}" th:href="@{/}"></a>
+        <div th:if="${lista != null and !lista.empty}">
+            <div class="container">
+                <div class="tablaequipos row">
+                    <div class="col">
+                        <table style="font-size: 12px" border="1" class="table">
+                            <caption>Lista de mantenimientos reportes</caption>
+                            <thead class="table-dark">
+                            <th>Items</th>
+                            <th>Codigo reporte</th>
+                            <th>Tarea</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                            </thead>
+                            <tr th:each="listareporte, contador : ${lista}">
+                                <td th:text="${contador.count}"></td>
+                                <td th:text="${listareporte.codigo}">codigo reporte</td>
+                                <td th:text="${listareporte.tarea}">Tarea</td>
+                                <td th:text="${listareporte.estado}">Estado</td>
+                                <td th:text="${listareporte.fecha}">Fecha</td>
+                                <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" >
+                                    <a th:href="@{/editareporte/} + ${listareporte.codigo}" th:text="Editar"/>
+                                    <a th:href="@{/eliminareporte(codigo=${listareporte.codigo})}"
+                                       th:text="Eliminar"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

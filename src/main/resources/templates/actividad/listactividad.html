@@ -1,0 +1,70 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Actividad1</title>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: fontawesome_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: jquery_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: popper_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: bootstrap_js}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: stiloindex_css}"></th:block>
+        <th:block th:insert="~{layout/fragmentos:: estilosequipos_css}"></th:block>
+    </head>
+    <body>
+
+        <div class="container">
+            <header th:insert="~{layout/plantillageneral:: headerplantillageneral}"></header>
+            <nav th:insert="~{layout/plantillageneral:: navegacionplantillageneral}"></nav>
+            <div class="row">
+                <aside th:replace="~{layout/plantillageneral:: barralateralleft}" class="col-3"></aside>
+                <div class="col-9">
+                    <nav class="d-flex justify-content-around">
+                        <a th:href="@{/}" th:text="${'Menu principal'}"></a>
+                        <a th:href="@{/agregaractividad}" th:text="${'Registrar actividades'}"></a>
+                    </nav>
+                    <section>
+                        <div class="presentacioninformacion">
+                            <div th:if="${listadeactividades != null and !listadeactividades.isEmpty}">
+                                <div class="container">
+                                    <div class="tablaequipos row">
+                                        <div class="col">
+                                            <table style="font-size: 8px" border="1" class="table">
+                                                <caption>lista de equipos registrados</caption>
+                                                <thead class="table-dark">
+                                                    <th>Ítems</th>
+                                                    <th>Codigo actividad</th>
+                                                    <th>Nombre del Sistema</th>
+                                                    <th>Tarea de la Actividad</th>
+                                                    <th sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" >Acciones</th>
+                                                </thead>
+                                                <tr th:each="act, contador : ${listadeactividades}" class="listapresentacion"> 
+                                                    <td th:text="${contador.count}">items</td>
+                                                    <td th:text="${act.Codigo}">codigo sistema</td>
+                                                <!--    <td th:text="${act.descripcionactividad}">Nombre equipo</td> comment -->
+                                                    <td th:text="${act?.Sistema}">Nombre equipo</td>
+                                                    <td th:text="${act?.Actividad}">Nombre equipo</td>
+                                                    <!--<td th:text="${act?.sistma?.descripcion}"></td> equi.relacionservicio.tiposervicio   equi.descripcion-->
+                                                    <td sec:authorize="hasRole('ROLE_supervisor') or hasRole('ROLE_admin')" >
+                                                    <a th:href="@{/editaractividad/} + ${act.Codigoactividad}" th:text="Editar"/>
+                                                        <a th:href="@{/eliminaractividad(codigo=${act.Codigoactividad})}"
+                                                           th:text="Eliminar"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div th:if="${listadeactividades == null or listadeactividades.empty}">
+                                La lista de actividades está vacía
+                            </div>
+                    </section>
+                </div>
+            </div>
+            <footer th:insert="~{layout/plantillageneral::piepagina}"></footer>
+        </div>
+    </body>
+</html>

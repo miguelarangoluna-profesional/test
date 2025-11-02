@@ -1,0 +1,48 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head th:replace="layout/plantilla::head">
+        <title>Lista de equipos</title>
+        <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                </head>
+                <body>
+                    <div><h1>Lista de fechas registradas pruebas</h1></div>
+                    <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/>
+                    <a th:href="@{/agregarfecha}" th:text="${'Agregar fecha'}">Agregar</a><br/>
+                    <div th:if="${listafechas != null and !listafechas.empty}">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <table border="1" class="table">
+                                        <thead class="table-dark">
+                                            <th>Codigo</th>
+                                            <th>Descripcion</th>
+                                            <th>Nombre</th>
+                                            <th>Fecha</th>
+                                            <th>Acciones</th>
+                                        </thead>
+                                        <tr th:each="lisfecha : ${listafechas}">
+                                            <td th:text="${lisfecha.codigo}">Mostrar codigo</td>
+                                            <td th:text="${lisfecha.descripcion}">Mostrar descripcion</td>
+                                            <td th:text="${lisfecha.nombre}">Mostrar modelo</td>
+                                            <td th:text="${lisfecha.fecha}">Mostrar marca</td>
+                                            <td>
+                                                <a th:href="@{/modificarfecha/}+${lisfecha.codigo}" th:text="${'Modificar'}"></a>
+                                                <a th:href="@{/agregarfecha/}+${lisfecha.codigo}" th:text="${'Eliminar'}"></a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div th:if="${listafechas == null or listafechas.empty}">
+                        La lista de fechas está vacía
+                    </div>
+
+
+
+
+                </body>
+                </html>

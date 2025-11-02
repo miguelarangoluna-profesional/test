@@ -1,0 +1,71 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999.xhtml">
+    <head>
+        <title>Lista realacion equipo  servicio</title>
+        <th:block th:include="layout/fragmentos:: bootstrap_css"></th:block>
+        <th:block th:include="layout/fragmentos:: fontawesome_css"></th:block>
+        <th:block th:include="layout/fragmentos:: jquery_js"></th:block>
+        <th:block th:include="layout/fragmentos:: popper_js"></th:block>
+        <th:block th:include="layout/fragmentos:: bootstrap_js"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: stiloindex_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosequipos_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estiloplantillageneral_css"></th:block>
+        <th:block th:include="layout/fragmentos:: estilosasignarservicio_css"></th:block>
+        <script th:src="@{/js/scriptformularioequipo.js}"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Tabla de asignación de equipos al servicio de la clinica</h1>
+            </header>
+            <nav>
+                <a th:href="@{/}" th:text="${'Ir a la ventana principal'}"></a>
+            </nav>
+            <section>
+                <div th:if="${listaequiposervicio != null and !listaequiposervicio.empty}">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col">
+                                <table border="1" class="table">
+                                    <thead class="table-dark">
+                                        <th>Codigo</th>
+                                        <th>Equipo</th>
+                                        <th>Estado</th>
+                                        <th>Ubicacion</th>
+                                        <th>Equipo</th>
+                                        <th>Acciones</th>
+                                        <th>Estado th:if y th:unless</th>
+                                        <th></th>
+                                    </thead>
+                                    <tr th:each="se : ${listaequiposervicio}">
+                                        <td th:text="${se.codigo}">Codigo</td>
+                                        <td th:text="${se.descripcion}">Descripcion equipo</td>
+                                        <td th:text="${se.estado}">Servicio</td>
+                                        <td th:text="${se.relacionservicio != null ? se.relacionservicio.tiposervicio : 'No asignado'}">Verificar</td>
+                                        <!--<td th:text="${se.relacionservici<!--o.tiposervicio}">Verificar</td>
+                                        <td th:text="${#dates.format(se.servicio.fecharegistroservicio, 'yyyy-MM-dd')}">Mostrar descripcion</td>-->
+
+                                        <td th:text="${se.descripcion}">Mostrar modelo</td>
+                                        <td>
+                                            <a th:href="@{/editarequipo/} + ${se.codigo}" th:text="Editar"/>
+                                            <a th:href="@{/eliminarequipos(codigo=${se.codigo})}" th:text="Eliminar"/>
+                                        </td>
+                                        <td>
+                                            <p th:if="${'a' == 'a'}">Parrafo</p>
+                                            <a th:unless="${'a' == 'a'}" th:href="@{http://www.google.com}" th:text="${'Ir a google'}">Estado th:if y th:unles</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div th:if="${listaequiposervicio == null or listaequiposervicio.empty}">
+                    La lista de cronograma está vacía
+                </div>
+            </section>
+        </div>
+
+    </body>
+</html>

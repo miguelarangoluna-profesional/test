@@ -1,0 +1,66 @@
+/*
+body{
+    background: chartreuse;
+    height: 600px;
+    width: 1000px;
+    margin: auto;
+    border: solid 2px;
+    padding: 10px;
+}
+/*
+h1{
+    background: gold;
+    margin: 13px;
+    border: 10%;
+    padding: 25px;
+    text-align:15px center;
+    justify-content: center;
+}
+
+.division1{
+    background: gray;
+    width: 500px;
+    height: 100px;
+    margin:10px auto;
+    border: 3px solid;
+    padding: 20px;
+    padding-top: 7px;
+    padding-bottom: 28px;
+}
+
+.division2{
+    background-image: url(../imagenes/finanzas.jpeg);
+    margin: 100px;
+    width: 700px;
+    border: 3px solid;
+    padding: 5px;
+    
+}
+h1{
+    color: aliceblue;
+    text-align: center;
+    background-color: aquamarine;
+    height: auto;
+}
+h2{
+    text-align: left;
+    color: azure;
+    
+    background: rebeccapurple;
+    margin: 15px;
+    padding:3px;
+}
+
+
+
+
+.registro{
+    
+    width: 500px;
+    height:200px;
+    margin: auto;
+    background-color: yellow;
+    border: 6px;
+    padding: 8px;
+}
+*/

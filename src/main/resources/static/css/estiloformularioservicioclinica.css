@@ -1,0 +1,87 @@
+body{
+    background: rgb(141, 240, 141);
+    width: 900px;
+    height: 600px;
+    border: solid black;
+    margin: 10px auto;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.contenedor{
+    display: grid;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;   
+}
+
+.titulo{
+    background:white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 3px;
+    border-radius: 12px;
+}
+
+.titulo h2{
+    display: flex;
+    align-items: center;
+}
+
+.titulo img{
+    width: 100px;
+    padding: 12px;
+    opacity: 0.8;
+}
+
+.enlaces{
+    background:white;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.cuerpo{
+    background: yellowgreen;
+    display: grid;
+    gap: 12px;
+    opacity: 0.8;
+    border-radius: 8px;
+}
+
+
+.formula{
+    display: flex;
+    width: 500px;
+    justify-content: space-around;
+    align-items: center;
+    background: wheat;
+    gap: 20px;
+    border-radius: 7px;
+}
+
+
+.informacion{
+    display: grid;
+    justify-content: space-around;
+}
+
+
+
+
+
+
+
+
+
+
+
+

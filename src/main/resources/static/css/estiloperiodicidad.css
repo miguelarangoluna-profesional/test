@@ -1,0 +1,24 @@
+nav{
+    display: flex;
+    justify-content: space-around;
+}
+section{
+    justify-content: space-around;
+}
+
+.enlaceperiodicidad{
+    text-decoration: none;
+}
+
+
+.formulario{
+    margin-top: 12px;
+    width: 400px;
+    padding: 20px;
+    margin:auto;
+}
+
+.botones{
+    display: flex;
+    justify-content: space-around;
+}
